@@ -2,15 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dept of IT | II Year (A, B &amp; C) — Semester 3 Results Analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KEC | Dept of IT — Sem 3 Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f9f5;
+      --bg: #f6faf7;
       --surface: #ffffff;
-      --border: #d1e7d5;
-      --text: #0f2417;
-      --muted: #4b6b56;
+      --border: #e2eee6;
+      --border-strong: #c6dfd0;
+      --text: #0d2116;
+      --muted: #52705e;
+      --green-950: #052e16;
       --green-900: #064e3b;
       --green-800: #065f46;
       --green-700: #047857;
@@ -19,152 +24,371 @@
       --green-100: #d1fae5;
       --green-50: #ecfdf5;
       --red: #dc2626;
-      --red-bg: #fee2e2;
+      --red-50: #fef2f2;
       --amber: #d97706;
-      --amber-bg: #fef3c7;
+      --amber-50: #fffbeb;
       --purple: #7c3aed;
-      --purple-bg: #ede9fe;
+      --purple-50: #f5f3ff;
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(5, 46, 22, 0.04), 0 1px 2px rgba(5, 46, 22, 0.03);
+      --shadow-md: 0 8px 24px -6px rgba(5, 46, 22, 0.08);
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
+      overflow-x: hidden;
     }
-    .container {
-      max-width: 1400px;
+
+    /* Top Brand Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .topbar-inner {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 20px;
-    }
-    header {
-      background: linear-gradient(135deg, var(--green-900), var(--green-700));
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
       align-items: center;
       gap: 14px;
-      box-shadow: 0 4px 16px rgba(6, 78, 59, 0.14);
+      min-width: 0;
     }
-    header h1 { margin: 0; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.01em; }
-    header .subtitle { margin: 3px 0 0; font-size: 1.02rem; font-weight: 600; color: #a7f3d0; }
-    header .meta { margin: 2px 0 0; font-size: 0.84rem; color: #d1fae5; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    select, input[type="text"] {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
+    .brand img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--green-950);
+      letter-spacing: -0.02em;
+    }
+    .brand-text p {
+      margin: 1px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
       font-weight: 500;
-      outline: none;
     }
-    select:focus, input[type="text"]:focus {
-      border-color: var(--green-600);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    .credit-chip {
+      background: var(--green-50);
+      color: var(--green-800);
+      border: 1px solid var(--green-100);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
+
+    /* Sticky Filter Bar */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .filter-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .seg-tabs {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .seg-tabs::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .seg-btn:hover { color: var(--green-900); }
+    .seg-btn.active {
+      background: var(--green-700);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
+    }
+    .scope-toggle {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .scope-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .scope-btn.active {
+      background: var(--surface);
+      color: var(--green-800);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Section Header Badge */
+    .view-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .view-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green-950);
+      letter-spacing: -0.02em;
+    }
+    .view-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green-800);
+      background: var(--green-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* KPI Strip */
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
       margin-bottom: 20px;
     }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--green-600);
-      border-radius: 12px;
-      padding: 15px 16px;
-      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.05);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .kpi.kpi-red { border-top-color: var(--red); }
-    .kpi.kpi-amber { border-top-color: var(--amber); }
-    .kpi.kpi-purple { border-top-color: var(--purple); }
-    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
-    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--green-900); }
-    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
+    .kpi .label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
-    @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+    .kpi .value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--green-900);
+      margin: 6px 0 2px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .kpi .sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .kpi.accent {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .kpi.accent .label { color: #a7f3d0; }
+    .kpi.accent .value { color: #ffffff; }
+    .kpi.accent .sub { color: #d1fae5; }
+    .kpi.warn .value { color: var(--amber); }
+    .kpi.danger .value { color: var(--red); }
+
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.04);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
     }
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: var(--green-900);
+    .card-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      border-bottom: 1px solid var(--green-100);
-      padding-bottom: 8px;
+      margin-bottom: 14px;
     }
-    .table-wrap {
-      overflow-x: auto;
+    .card-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green-950);
+      letter-spacing: -0.015em;
+    }
+    .card-head span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Class Comparison Cards (Mobile-first!) */
+    .class-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .sec-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sec-card:hover { border-color: var(--green-500); background: var(--green-50); }
+    .sec-card.active-card {
+      border-color: var(--green-700);
+      background: var(--green-50);
+      box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.18);
+    }
+    .sec-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .sec-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--green-950);
+    }
+    .sec-gpa {
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--green-700);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .sec-progress {
+      height: 6px;
+      background: #dcece2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .sec-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-600), var(--green-500));
+      border-radius: 999px;
+    }
+    .sec-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .sec-metric {
+      background: var(--surface);
       border-radius: 8px;
+      padding: 6px 4px;
       border: 1px solid var(--border);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    thead th {
-      background: var(--green-800);
-      color: #ffffff;
-      font-weight: 600;
-      padding: 10px 8px;
-      text-align: center;
-      white-space: nowrap;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-    tbody td {
-      padding: 9px 8px;
-      text-align: center;
-      border-bottom: 1px solid var(--green-50);
-      white-space: nowrap;
-    }
-    tbody tr:nth-child(even) { background: #f8fcf9; }
-    tbody tr:hover { background: var(--green-50); }
-    tbody tr.overall-row {
-      background: var(--green-100) !important;
-      font-weight: 700;
-      color: var(--green-900);
-    }
-    .stacked-row {
+    .sec-metric b { display: block; font-size: 0.9rem; color: var(--text); }
+    .sec-metric small { display: block; font-size: 0.65rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .sec-metric.m-green b { color: var(--green-700); }
+    .sec-metric.m-red b { color: var(--red); }
+
+    /* Grid 2 */
+    .grid-2 {
       display: grid;
-      grid-template-columns: 195px 1fr 78px;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-      font-size: 0.84rem;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
     }
-    .sub-label strong { display: block; color: var(--green-900); font-size: 0.86rem; }
-    .sub-label span { display: block; color: var(--muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grid-2 .card { margin-bottom: 0; }
+
+    /* Stacked Bars */
+    .stacked-row {
+      margin-bottom: 14px;
+    }
+    .stacked-row:last-child { margin-bottom: 0; }
+    .stacked-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .stacked-meta strong { font-size: 0.85rem; color: var(--green-950); font-weight: 800; }
+    .stacked-meta .sname { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+    .stacked-meta .spass { font-size: 0.78rem; font-weight: 700; color: var(--green-700); white-space: nowrap; }
     .stacked-track {
       display: flex;
       height: 28px;
       width: 100%;
-      background: #e6f4ea;
-      border-radius: 6px;
+      background: #e6f2ea;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
     .stacked-seg {
       height: 100%;
@@ -175,216 +399,285 @@
       font-weight: 700;
       color: #ffffff;
       cursor: pointer;
-      transition: filter 0.15s;
+      transition: opacity 0.15s;
     }
-    .stacked-seg:hover { filter: brightness(1.12); }
-    .stacked-seg.light-text { color: #0f2417; }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 78px 1fr 116px;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 11px;
-      font-size: 0.84rem;
-    }
-    .bar-track {
-      background: #e6f4ea;
-      border-radius: 6px;
-      height: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s ease; }
+    .stacked-seg:hover { opacity: 0.86; }
+    .stacked-seg.dark { color: #052e16; }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 0.8rem;
+      gap: 8px 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
       color: var(--muted);
     }
-    .legend-item { display: flex; align-items: center; gap: 5px; }
-    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
     .tap-info {
       display: none;
       margin-top: 10px;
-      padding: 8px 12px;
+      padding: 10px 12px;
       background: var(--green-50);
-      border: 1px solid var(--green-600);
-      border-radius: 8px;
+      border: 1px solid var(--green-500);
+      border-radius: 10px;
       font-size: 0.82rem;
       color: var(--green-900);
-      font-weight: 600;
+      font-weight: 700;
     }
     .tap-info.show { display: block; }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .roll-pill {
-      background: var(--green-50);
-      border: 1px solid var(--border);
-      color: var(--green-800);
-      padding: 4px 10px;
+
+    /* Avg Bars */
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+    .bar-meta strong { color: var(--green-950); font-weight: 800; }
+    .bar-track {
+      background: #e6f2ea;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      height: 10px;
+      overflow: hidden;
     }
-    .pill-amber {
-      background: var(--amber-bg);
-      border-color: #fcd34d;
-      color: #92400e;
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
     }
+
+    /* Arrear Mini Grid */
+    .arrear-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .arr-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .arr-box b { display: block; font-size: 1.4rem; font-weight: 800; line-height: 1.1; }
+    .arr-box small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    thead th {
+      background: var(--green-900);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 8px;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+    tbody td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--green-50); }
+
     .badge {
       display: inline-block;
-      padding: 2px 7px;
+      min-width: 28px;
+      padding: 3px 8px;
       border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.76rem;
+      font-weight: 800;
+      font-size: 0.75rem;
     }
     .g-S  { background: #065f46; color: #ffffff; }
     .g-Ap { background: #10b981; color: #ffffff; }
-    .g-A  { background: #34d399; color: #064e3b; }
+    .g-A  { background: #34d399; color: #052e16; }
     .g-Bp { background: #a7f3d0; color: #064e3b; }
     .g-B  { background: #d1fae5; color: #065f46; }
     .g-Cp { background: #fef3c7; color: #92400e; }
     .g-C  { background: #ffedd5; color: #9a3412; }
     .g-U  { background: #fee2e2; color: #b91c1c; }
-    .g-WC { background: #ede9fe; color: #6d28d9; }
-    .g-SC { background: #f1f5f9; color: #475569; }
-    .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+
+    /* Pending Roll Numbers */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .roll-pill {
+      background: var(--amber-50);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
     footer {
       text-align: center;
-      color: var(--green-800);
-      font-size: 0.88rem;
-      padding: 16px 0 8px;
-      border-top: 2px solid var(--border);
-      margin-top: 10px;
-      font-weight: 500;
+      padding: 20px 12px 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    footer strong { color: var(--green-900); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .class-cards { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .arrear-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 640px) {
-      .container { padding: 12px; }
-      header { padding: 16px; }
-      header h1 { font-size: 1.3rem; }
-      .controls { width: 100%; }
-      .controls select { width: 100%; }
+      .topbar { padding: 12px 14px; }
+      .brand img { height: 34px; }
+      .brand-divider { height: 28px; }
+      .brand-text h1 { font-size: 0.94rem; }
+      .brand-text p { font-size: 0.72rem; }
+      .credit-chip { display: none; }
+      .filter-bar { padding: 8px 12px; }
+      .filter-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+      .seg-tabs { width: 100%; justify-content: space-between; }
+      .seg-btn { flex: 1; padding: 8px 6px; font-size: 0.78rem; text-align: center; }
+      .scope-toggle { width: 100%; }
+      .scope-btn { flex: 1; text-align: center; }
+      .container { padding: 14px 12px 28px; }
       .kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .kpi .value { font-size: 1.35rem; }
-      .stacked-row {
-        grid-template-columns: 1fr auto;
-        grid-template-areas: "label pass" "track track";
-        gap: 6px 10px;
-      }
-      .stacked-row .sub-label { grid-area: label; min-width: 0; }
-      .stacked-row .stacked-track { grid-area: track; height: 28px; }
-      .stacked-row .pass-col { grid-area: pass; }
-      .bar-row {
-        grid-template-columns: 74px 1fr;
-        grid-template-areas: "code stat" "track track";
-        gap: 4px 8px;
-      }
-      .bar-row strong { grid-area: code; }
-      .bar-row .bar-stat { grid-area: stat; text-align: right; }
-      .bar-row .bar-track { grid-area: track; }
+      .kpis .kpi.accent { grid-column: span 2; }
+      .kpi { padding: 13px; }
+      .kpi .value { font-size: 1.45rem; }
+      .class-cards { grid-template-columns: 1fr; gap: 10px; }
+      .arrear-grid { grid-template-columns: repeat(2, 1fr); }
+      .card { padding: 14px; border-radius: 14px; }
     }
   </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div>
-      <h1>Kongu Engineering College (Autonomous) &bull; Dept of IT</h1>
-      <div class="subtitle">II Year (Sections A, B &amp; C) — Semester 3 Provisional Results Analysis</div>
-      <div class="meta">Analysis by AJ</div>
-    </div>
-    <div class="controls">
-      <select id="sectionFilter">
-        <option value="ALL">All Sections (A + B + C)</option>
-        <option value="A">Section A (001–060 + Lateral)</option>
-        <option value="B">Section B (061–120 + Lateral)</option>
-        <option value="C">Section C (104, 121–182 + Lateral)</option>
-      </select>
-      <select id="scopeFilter">
-        <option value="core">Core Subjects (9)</option>
-        <option value="all">All Graded Subjects</option>
-      </select>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="data:image/png;base64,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" alt="Kongu Engineering College Logo" />
+        <div class="brand-divider"></div>
+        <div class="brand-text">
+          <h1>Department of Information Technology</h1>
+          <p>II Year (A, B &amp; C) &bull; Semester 3 Provisional Results</p>
+        </div>
+      </div>
+      <div class="credit-chip">Analysis by AJ</div>
     </div>
   </header>
 
-  <section class="kpis" id="kpiRow"></section>
-
-  <section class="card">
-    <h2>Class-wise Summary Comparison (A vs B vs C)</h2>
-    <div class="table-wrap">
-      <table id="classTable">
-        <thead>
-          <tr>
-            <th>Section</th>
-            <th>Total</th>
-            <th>Published</th>
-            <th>Pending</th>
-            <th>All Clear</th>
-            <th>With Arrear (U)</th>
-            <th>Total U Grades</th>
-            <th>WC</th>
-            <th>Avg GPA</th>
-            <th>All-Clear %</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+  <nav class="filter-bar" aria-label="Section and Subject Filters">
+    <div class="filter-inner">
+      <div class="seg-tabs" id="sectionTabs">
+        <button type="button" class="seg-btn active" data-sec="ALL">All (A+B+C)</button>
+        <button type="button" class="seg-btn" data-sec="A">Sec A</button>
+        <button type="button" class="seg-btn" data-sec="B">Sec B</button>
+        <button type="button" class="seg-btn" data-sec="C">Sec C</button>
+      </div>
+      <div class="scope-toggle" id="scopeTabs">
+        <button type="button" class="scope-btn active" data-scope="core">Core (9)</button>
+        <button type="button" class="scope-btn" data-scope="all">All Subjects</button>
+      </div>
     </div>
-  </section>
+  </nav>
 
-  <section class="grid-2">
-    <div class="card">
-      <h2><span>Subject-wise Grade Breakdown</span></h2>
-      <div id="stackedChart"></div>
-      <div class="legend" id="legendBox"></div>
-      <div class="tap-info" id="tapInfo"></div>
+  <main class="container">
+    <div class="view-banner">
+      <h2 class="view-title" id="viewTitle">All Sections Overview (A + B + C)</h2>
+      <span class="view-pill" id="viewBadge">191 Total Students</span>
     </div>
-    <div class="card">
-      <h2>Subject Average Grade Point &amp; Arrears</h2>
-      <div id="avgBars"></div>
-      <div class="note">Color guide: <span style="color:#059669;font-weight:600;">Dark Green &ge; 8.0</span> &bull; <span style="color:#34d399;font-weight:600;">Emerald 7.0–7.9</span> &bull; <span style="color:#d97706;font-weight:600;">Amber &lt; 7.0</span></div>
-    </div>
-  </section>
 
-  <section class="card">
-    <h2>Arrear Summary (Anonymized — No Roll Numbers)</h2>
-    <div class="kpis" id="arrearKpis" style="margin-bottom:0;"></div>
-  </section>
+    <section class="kpis" id="kpiRow"></section>
 
-  <section class="card">
-    <h2>
-      <span>Java Theory (24ITT32) vs. Lab (24ITL31) — Combined Comparison Matrix</span>
-      <span class="note" id="javaSummaryNote" style="margin:0;"></span>
-    </h2>
-    <div class="table-wrap">
-      <table id="javaMatrixTable">
-        <thead>
-          <tr>
-            <th>Theory Grade (24ITT32)</th>
-            <th>Total</th>
-            <th>Lab S</th>
-            <th>Lab A+</th>
-            <th>Lab A</th>
-            <th>Lab B+</th>
-            <th>Lab B</th>
-            <th>Lab C+</th>
-            <th>Lab C</th>
-            <th>Lab U</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
+    <section class="card" id="classCompareSection">
+      <div class="card-head">
+        <h2>Class-wise Comparison</h2>
+        <span>Tap a section card to filter</span>
+      </div>
+      <div class="class-cards" id="classCards"></div>
+    </section>
 
-  <section class="card">
-    <h2 id="pendingTitle">Pending / Unpublished Roll Numbers</h2>
-    <div class="pill-list" id="pendingPills"></div>
-  </section>
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Subject Grade Distribution</h2>
+          <span>Tap any bar for exact count</span>
+        </div>
+        <div id="stackedChart"></div>
+        <div class="legend" id="legendBox"></div>
+        <div class="tap-info" id="tapInfo"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Subject Avg GP &amp; Arrears</h2>
+          <span>Scale: 10.0</span>
+        </div>
+        <div id="avgBars"></div>
+      </div>
+    </section>
 
-  <footer>Analysis by <strong>AJ</strong></footer>
-</div>
+    <section class="card">
+      <div class="card-head">
+        <h2>Arrear Breakdown</h2>
+        <span>Anonymized counts only</span>
+      </div>
+      <div class="arrear-grid" id="arrearGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Java Theory (24ITT32) vs. Lab (24ITL31)</h2>
+        <span id="javaSummaryNote"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="javaMatrixTable">
+          <thead>
+            <tr>
+              <th>Theory</th>
+              <th>Total</th>
+              <th>S</th>
+              <th>A+</th>
+              <th>A</th>
+              <th>B+</th>
+              <th>B</th>
+              <th>C+</th>
+              <th>C</th>
+              <th>U</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="pendingTitle">Pending Roll Numbers</h2>
+        <span id="pendingSub"></span>
+      </div>
+      <div class="pill-list" id="pendingPills"></div>
+    </section>
+
+    <footer>Analysis by <strong>AJ</strong></footer>
+  </main>
 
 <script>
 const ALL_DATA = [{"roll": "25ITR001", "section": "A", "grades": {"24VC015": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR002", "section": "A", "grades": {"24VC015": "S", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.83, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR003", "section": "A", "grades": {"24VC015": "A+", "26CS141": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.28, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR004", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR005", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR006", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR007", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR008", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.19, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR009", "section": "A", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "U", "24ITC31": "U", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.66, "arrears": 2, "wcs": 0, "status": "Published"}, {"roll": "25ITR010", "section": "A", "grades": {"24VC015": "S", "24ITT31": "A+", "24ITT32": "B+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.4, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR011", "section": "A", "grades": {"24VC015": "S", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.02, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR012", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR013", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR014", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR015", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR016", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.55, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR017", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR018", "section": "A", "grades": {"24VC074": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.87, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR019", "section": "A", "grades": {"24VC074": "B+", "26CS183": "B", "24ITT31": "A", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR020", "section": "A", "grades": {"24VC015": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.49, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR021", "section": "A", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.43, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR022", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.96, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR023", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR024", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A+", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.68, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR025", "section": "A", "grades": {"24VC015": "S", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.87, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR026", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR027", "section": "A", "grades": {"24VC015": "A+", "26CS141": "A", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "U", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.47, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR028", "section": "A", "grades": {"24VC015": "A", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "C", "24ITC31": "B+", "24ITC32": "U", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.85, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR029", "section": "A", "grades": {"24VC074": "B", "24ITT31": "B", "24ITT32": "U", "24ITT33": "C", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.4, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR031", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.7, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR032", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.45, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR033", "section": "A", "grades": {"24VC074": "B", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR034", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "U", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.6, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR035", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR036", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR037", "section": "A", "grades": {"24VC074": "B+", "24ITT31": "A+", "24ITT32": "A+", "24ITT33": "A+", "24ITC31": "S", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 9.15, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR038", "section": "A", "grades": {"24VC015": "A+", "26CS183": "B+", "24ITT31": "B", "24ITT32": "C", "24ITT33": "C", "24ITC31": "B", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.81, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR039", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "C", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.34, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR040", "section": "A", "grades": {"24VC074": "C", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR041", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.64, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR042", "section": "A", "grades": {"24VC074": "C+", "26CS183": "B+", "24ITT31": "A+", "24ITT32": "A+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR043", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR044", "section": "A", "grades": {"24VC015": "A", "24ITT31": "C+", "24ITT32": "U", "24ITT33": "C+", "24ITC31": "C+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.21, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR045", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR046", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR047", "section": "A", "grades": {"24VC074": "B", "24ITT31": "B", "24ITT32": "C", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.34, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR048", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR049", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR050", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.87, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR051", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR052", "section": "A", "grades": {"24VC015": "A+", "26CS141": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "A+", "24GEP31": "A+"}, "gpa": 8.21, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR053", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR054", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "C+", "24ITT32": "U", "24ITT33": "U", "24ITC31": "B+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.62, "arrears": 2, "wcs": 0, "status": "Published"}, {"roll": "25ITR055", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B+", "24ITT32": "C+", "24ITT33": "C+", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.36, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR056", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR057", "section": "A", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24GEO01": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR058", "section": "A", "grades": {"24VC074": "B+", "26CS141": "A", "24ITT31": "A+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.64, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR059", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.77, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR060", "section": "A", "grades": {"24VC015": "A", "24ITT31": "U", "24ITT32": "U", "24ITT33": "U", "24ITC31": "U", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 3.51, "arrears": 4, "wcs": 0, "status": "Published"}, {"roll": "25ITL183", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL184", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL185", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL190", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL193", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR061", "section": "B", "grades": {"26CS141": "A", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.4, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR062", "section": "B", "grades": {"24VC074": "B+", "26CS141": "B+", "26CS160": "B+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "B+", "24ITC31": "B", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.48, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR063", "section": "B", "grades": {"24VC074": "C", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.3, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR064", "section": "B", "grades": {"26CS141": "A", "26CS177": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR065", "section": "B", "grades": {"24VC074": "A", "26CS141": "A", "24ITT31": "B", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.77, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR066", "section": "B", "grades": {"24VC074": "C", "26CS141": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR067", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "U", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.45, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR068", "section": "B", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "A+", "24GEP31": "A+"}, "gpa": 8.28, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR069", "section": "B", "grades": {"24VC074": "C+", "26CS141": "A", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "C+", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24GEO01": "A", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.7, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR070", "section": "B", "grades": {"26CS141": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.23, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR071", "section": "B", "grades": {"26CS141": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.6, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR072", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A+", "24MNT31": "SC", "24GEO05": "A+", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR073", "section": "B", "grades": {"24VC074": "B", "26CS141": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.72, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR074", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR075", "section": "B", "grades": {"24ITT31": "C", "24ITT32": "C+", "24ITT33": "C+", "24ITC31": "U", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.83, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR076", "section": "B", "grades": {"26CS177": "B", "24ITT31": "C+", "24ITT32": "B", "24ITT33": "U", "24ITC31": "U", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.34, "arrears": 2, "wcs": 0, "status": "Published"}, {"roll": "25ITR077", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.98, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR078", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR079", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR080", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.48, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR081", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR082", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR083", "section": "B", "grades": {"24VC074": "C+", "26CS141": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "U", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.28, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR084", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR085", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR086", "section": "B", "grades": {"24VC074": "B+", "26CS141": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR087", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.49, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR089", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR090", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.55, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR091", "section": "B", "grades": {"26CS141": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.66, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR092", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR093", "section": "B", "grades": {"24VC074": "C+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.32, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR094", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR095", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR096", "section": "B", "grades": {"24VC074": "C", "26CS141": "A", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "C+", "24ITC31": "C+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.82, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR097", "section": "B", "grades": {"26CS177": "A", "24ITT31": "C", "24ITT32": "B+", "24ITT33": "C", "24ITC31": "C+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.04, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR098", "section": "B", "grades": {"24VC074": "B+", "26CS141": "A", "24ITT31": "C+", "24ITT32": "B+", "24ITT33": "B+", "24ITC31": "B", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.41, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR099", "section": "B", "grades": {"24ITT31": "C+", "24ITT32": "C+", "24ITT33": "B", "24ITC31": "B", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.12, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR100", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR101", "section": "B", "grades": {"24VC074": "A+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.49, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR102", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR103", "section": "B", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.17, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR105", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR106", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.61, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR107", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR108", "section": "B", "grades": {"26CS141": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "B+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.72, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR109", "section": "B", "grades": {"24VC074": "A", "24ITT31": "U", "24ITT32": "A", "24ITT33": "A", "24ITC31": "B+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 6.81, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR110", "section": "B", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.66, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR111", "section": "B", "grades": {"24VC074": "A", "26CS141": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR112", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR113", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.61, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR114", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR115", "section": "B", "grades": {"24VC074": "A+", "26CS141": "B+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.26, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR116", "section": "B", "grades": {"24VC074": "B", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "A", "24ITC31": "C+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.94, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR117", "section": "B", "grades": {"24ITT31": "A", "24ITT32": "B", "24ITT33": "B", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR118", "section": "B", "grades": {"24VC074": "A+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR119", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.28, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR120", "section": "B", "grades": {"24ITT31": "B", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITL187", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL189", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL191", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL192", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL188", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "C+", "24ITT33": "B+", "24MNT31": "SC"}, "gpa": 8.0, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR104", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "C+", "24MNT31": "SC", "26CS141": "B+"}, "gpa": 7.24, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR121", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": "S", "26CS141": "A"}, "gpa": 8.69, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR124", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC074": "A", "26CS141": "A", "26CS160": "A"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR125", "grades": {"24GEP31": "S", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "C", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.15, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR127", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B", "24ITT33": "C+", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.33, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR128", "grades": {"24GEP31": "S", "24ITC31": "B", "24ITC32": "U", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "B", "24ITT32": "B", "24ITT33": "C+", "24MNT31": "SC"}, "gpa": 5.57, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR129", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "A"}, "gpa": 7.5, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR130", "grades": {"24GEP31": "S", "24ITC31": "U", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+", "26CS177": "A"}, "gpa": 6.63, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR131", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.98, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR133", "grades": {"24GEP31": "B+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "C+", "26CS141": "B+"}, "gpa": 7.02, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR134", "grades": {"24GEP31": "S", "24ITC31": "B+", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "U", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+", "26CS177": "B+"}, "gpa": 6.17, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR135", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "C+", "24ITT32": "B", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 5.7, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR136", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24MNT31": "SC", "24VC074": "A", "26CS141": "A", "26CS160": "A"}, "gpa": 8.45, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR138", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC074": "C+", "26CS141": "A+"}, "gpa": 8.35, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR139", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B", "24ITL31": "B+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "C", "24MNT31": "SC", "24VC074": "A"}, "gpa": 6.91, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR143", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "26CS141": "A"}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR144", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.89, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR146", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC074": "A"}, "gpa": 8.02, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR150", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "C+", "26CS141": "A"}, "gpa": 7.67, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR151", "grades": {"24GEP31": "A", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B", "24ITT33": "B+", "24MNT31": "SC", "24VC015": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR152", "grades": {"24GEP31": "S", "24ITC31": "B+", "24ITC32": "B", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "C", "24MNT31": "SC", "24VC074": "A", "26CS141": "B+"}, "gpa": 6.77, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR153", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.8, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR154", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "A+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "B+", "26CS141": "A+"}, "gpa": 6.81, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR155", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "B", "26CS141": "A"}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR157", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B+", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24MNT31": "SC", "24VC074": "B+", "26CS141": "B+"}, "gpa": 6.15, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR160", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "B+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "U", "24MNT31": "SC", "24VC074": "C+"}, "gpa": 6.09, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR161", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "C+", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 7.43, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR163", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "C+", "24ITT32": "A", "24ITT33": "U", "24MNT31": "SC", "24VC015": "A+", "26CS141": "A"}, "gpa": 6.77, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR165", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 8.3, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR166", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.37, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR167", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "A"}, "gpa": 8.26, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR168", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 7.76, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR169", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "C", "24ITT33": "C+", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.13, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR171", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "B+", "24ITT33": "C", "24MNT31": "SC", "24VC074": "B"}, "gpa": 6.76, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR172", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A+", "24ITL31": "S", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": "A+", "26CS141": "A"}, "gpa": 8.58, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR173", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "A"}, "gpa": 8.22, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR176", "grades": {"24GEP31": "S", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "C+"}, "gpa": 7.39, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR177", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "C+", "24MNT31": "SC", "24VC074": "C+"}, "gpa": 7.7, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR179", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "WC", "24ITT32": "C+", "24ITT33": "WC", "24MNT31": "SC", "24VC074": "B+", "26CS177": "B+"}, "gpa": 7.21, "arrears": 0, "wcs": 2, "status": "Published", "section": "C"}, {"roll": "25ITR180", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "C", "24ITT33": "U", "24MNT31": "SC", "24VC074": "C+", "26CS141": "B+"}, "gpa": 4.81, "arrears": 2, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR182", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "C", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "C", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B", "26CS141": "B+"}, "gpa": 6.92, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR122", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR123", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR126", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR132", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR137", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR140", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR141", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR142", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR145", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR147", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR148", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR149", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR156", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR158", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR159", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR162", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR164", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR170", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR174", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR175", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR178", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR181", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITL194", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}];
@@ -394,17 +687,17 @@ const CORE_CODES = new Set([
 ]);
 const SUB_NAMES = {
   "24GEP31": "Mini Project - I",
-  "24ITC31": "Full Stack Development",
-  "24ITC32": "Advanced Data Structures",
-  "24ITL31": "Programming in Java Lab",
+  "24ITC31": "Full Stack Dev",
+  "24ITC32": "Adv. Data Structures",
+  "24ITL31": "Java Lab",
   "24ITL32": "Design Thinking Lab",
   "24ITL33": "Animation Lab",
   "24ITT31": "Info Theory & Coding",
   "24ITT32": "Programming in Java",
   "24ITT33": "Computer Organization",
-  "24VC015": "Value Added Course 015",
-  "24VC074": "Linux & Shell Scripting",
-  "26CS141": "Privacy & Security (OSM)",
+  "24VC015": "VAC 015",
+  "24VC074": "Linux & Shell",
+  "26CS141": "Privacy & Security",
   "26CS160": "Industry 4.0 & IIoT",
   "26CS177": "Elective 26CS177",
   "26CS183": "Elective 26CS183",
@@ -423,15 +716,40 @@ const GRADE_COLORS = {
   "U": "#ef4444",
   "WC": "#8b5cf6"
 };
-const LIGHT_TEXT = new Set(["A","B+","B","C+"]);
+const DARK_TEXT = new Set(["A","B+","B","C+"]);
 const GP_MAP = {"S":10,"A+":9,"A":8,"B+":7,"B":6.5,"C+":6,"C":5,"U":0};
+
+let currentSec = "ALL";
+let currentScope = "core";
 
 document.getElementById("legendBox").innerHTML = GRADE_ORDER.map(g =>
   `<span class="legend-item"><span class="legend-dot" style="background:${GRADE_COLORS[g]}"></span>${g}</span>`
 ).join("");
 
-document.getElementById("sectionFilter").addEventListener("change", render);
-document.getElementById("scopeFilter").addEventListener("change", render);
+document.getElementById("sectionTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".seg-btn");
+  if (!btn) return;
+  currentSec = btn.dataset.sec;
+  syncTabs();
+  render();
+});
+
+document.getElementById("scopeTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".scope-btn");
+  if (!btn) return;
+  currentScope = btn.dataset.scope;
+  document.querySelectorAll(".scope-btn").forEach(b => b.classList.toggle("active", b.dataset.scope === currentScope));
+  render();
+});
+
+document.getElementById("classCards").addEventListener("click", (e) => {
+  const card = e.target.closest(".sec-card");
+  if (!card) return;
+  currentSec = card.dataset.sec;
+  syncTabs();
+  render();
+});
+
 document.getElementById("stackedChart").addEventListener("click", (e) => {
   const seg = e.target.closest(".stacked-seg");
   const info = document.getElementById("tapInfo");
@@ -440,6 +758,10 @@ document.getElementById("stackedChart").addEventListener("click", (e) => {
     info.classList.add("show");
   }
 });
+
+function syncTabs() {
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === currentSec));
+}
 
 function badgeClass(g) {
   if (g === "A+") return "g-Ap";
@@ -457,45 +779,75 @@ function statsFor(arr) {
   const totalWC = pub.filter(s => s.wcs > 0).length;
   const gpas = pub.map(s => s.gpa).filter(v => v !== null && v !== undefined);
   const avgGpa = gpas.length ? (gpas.reduce((a, b) => a + b, 0) / gpas.length).toFixed(2) : "—";
-  const clearPct = pub.length ? ((allClear / pub.length) * 100).toFixed(1) + "%" : "—";
-  const pubPct = arr.length ? ((pub.length / arr.length) * 100).toFixed(1) + "%" : "0%";
-  const pendPct = arr.length ? ((pend / arr.length) * 100).toFixed(1) + "%" : "0%";
+  const clearPct = pub.length ? ((allClear / pub.length) * 100).toFixed(1) : "0.0";
+  const pubPct = arr.length ? ((pub.length / arr.length) * 100).toFixed(1) : "0.0";
+  const pendPct = arr.length ? ((pend / arr.length) * 100).toFixed(1) : "0.0";
   return { total: arr.length, pub: pub.length, pend, allClear, withU, totalU, totalWC, avgGpa, clearPct, pubPct, pendPct };
 }
 
 function render() {
-  const sec = document.getElementById("sectionFilter").value;
-  const scope = document.getElementById("scopeFilter").value;
-  const filtered = sec === "ALL" ? ALL_DATA : ALL_DATA.filter(s => s.section === sec);
+  const filtered = currentSec === "ALL" ? ALL_DATA : ALL_DATA.filter(s => s.section === currentSec);
   const pub = filtered.filter(s => s.status === "Published");
   const pendArr = filtered.filter(s => s.status !== "Published");
   const st = statsFor(filtered);
 
+  const labelMap = {
+    "ALL": "All Sections Overview (A + B + C)",
+    "A": "Section A — Detailed Analysis",
+    "B": "Section B — Detailed Analysis",
+    "C": "Section C — Detailed Analysis"
+  };
+  document.getElementById("viewTitle").textContent = labelMap[currentSec];
+  document.getElementById("viewBadge").textContent = `${st.total} Students`;
+
+  // KPIs
   document.getElementById("kpiRow").innerHTML = `
-    <div class="kpi"><div class="label">Total Students</div><div class="value">${st.total}</div><div class="sub">${sec === "ALL" ? "Sections A, B & C" : "Section " + sec}</div></div>
-    <div class="kpi"><div class="label">Published</div><div class="value" style="color:var(--green-700)">${st.pub}</div><div class="sub">${st.pubPct} of total</div></div>
-    <div class="kpi kpi-amber"><div class="label">Not Published</div><div class="value" style="color:var(--amber)">${st.pend}</div><div class="sub">${st.pendPct} pending</div></div>
-    <div class="kpi kpi-red"><div class="label">Total Arrears (U)</div><div class="value" style="color:var(--red)">${st.totalU}</div><div class="sub">${st.withU} student(s)</div></div>
-    <div class="kpi"><div class="label">Avg Est. GPA</div><div class="value" style="color:var(--green-600)">${st.avgGpa}</div><div class="sub">Published students</div></div>
+    <div class="kpi accent">
+      <div class="label">Avg Est. GPA</div>
+      <div class="value">${st.avgGpa}</div>
+      <div class="sub">${st.clearPct}% all-clear rate</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Total Strength</div>
+      <div class="value">${st.total}</div>
+      <div class="sub">${currentSec === "ALL" ? "Sections A, B & C" : "Section " + currentSec}</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Published</div>
+      <div class="value" style="color:var(--green-700)">${st.pub}</div>
+      <div class="sub">${st.pubPct}% of class</div>
+    </div>
+    <div class="kpi warn">
+      <div class="label">Pending</div>
+      <div class="value">${st.pend}</div>
+      <div class="sub">${st.pendPct}% awaiting</div>
+    </div>
+    <div class="kpi danger">
+      <div class="label">Arrears (U)</div>
+      <div class="value">${st.totalU}</div>
+      <div class="sub">${st.withU} student(s)</div>
+    </div>
   `;
 
-  // Class-wise table
-  const tbody = document.querySelector("#classTable tbody");
-  tbody.innerHTML = ["A","B","C","ALL"].map(k => {
+  // Class comparison cards (clickable!)
+  document.getElementById("classCards").innerHTML = ["ALL","A","B","C"].map(k => {
     const r = statsFor(k === "ALL" ? ALL_DATA : ALL_DATA.filter(s => s.section === k));
-    const cls = k === "ALL" ? "overall-row" : "";
-    return `<tr class="${cls}">
-      <td><strong>${k === "ALL" ? "Overall (A+B+C)" : "Section " + k}</strong></td>
-      <td>${r.total}</td>
-      <td>${r.pub}</td>
-      <td>${r.pend}</td>
-      <td style="color:var(--green-700);font-weight:700;">${r.allClear}</td>
-      <td style="color:var(--red);font-weight:700;">${r.withU}</td>
-      <td>${r.totalU}</td>
-      <td>${r.totalWC}</td>
-      <td style="color:var(--green-800);font-weight:700;">${r.avgGpa}</td>
-      <td><strong>${r.clearPct}</strong></td>
-    </tr>`;
+    const isActive = currentSec === k ? "active-card" : "";
+    const title = k === "ALL" ? "Overall (A+B+C)" : `Section ${k}`;
+    return `<div class="sec-card ${isActive}" data-sec="${k}">
+      <div class="sec-card-top">
+        <span class="sec-name">${title}</span>
+        <span class="sec-gpa">GPA ${r.avgGpa}</span>
+      </div>
+      <div class="sec-progress" title="All-Clear %: ${r.clearPct}%">
+        <div class="sec-progress-fill" style="width:${r.clearPct}%"></div>
+      </div>
+      <div class="sec-metrics">
+        <div class="sec-metric"><b>${r.pub}/${r.total}</b><small>Pub</small></div>
+        <div class="sec-metric m-green"><b>${r.allClear}</b><small>Clear</small></div>
+        <div class="sec-metric m-red"><b>${r.withU}</b><small>Arrear</small></div>
+      </div>
+    </div>`;
   }).join("");
 
   // Subject aggregation
@@ -503,7 +855,7 @@ function render() {
   pub.forEach(s => {
     Object.entries(s.grades || {}).forEach(([code, g]) => {
       if (!g || g === "SC") return;
-      if (scope === "core" && !CORE_CODES.has(code)) return;
+      if (currentScope === "core" && !CORE_CODES.has(code)) return;
       if (!subMap[code]) subMap[code] = { code, name: SUB_NAMES[code] || code, counts: {}, total: 0, gpSum: 0, gpCnt: 0, u: 0 };
       const x = subMap[code];
       x.counts[g] = (x.counts[g] || 0) + 1;
@@ -523,22 +875,26 @@ function render() {
       const c = s.counts[g] || 0;
       if (!c) return "";
       const pct = (c / s.total) * 100;
-      const cls = LIGHT_TEXT.has(g) ? "stacked-seg light-text" : "stacked-seg";
-      return `<div class="${cls}" style="width:${pct}%;background:${GRADE_COLORS[g]}" title="${s.code} | ${g}: ${c} (${pct.toFixed(1)}%)" data-info="${s.code} (${s.name}) — Grade ${g}: ${c} student(s), ${pct.toFixed(1)}%">${pct >= 7 ? c : ""}</div>`;
+      const cls = DARK_TEXT.has(g) ? "stacked-seg dark" : "stacked-seg";
+      return `<div class="${cls}" style="width:${pct}%;background:${GRADE_COLORS[g]}" data-info="${s.code} (${s.name}) — Grade ${g}: ${c} (${pct.toFixed(1)}%)">${pct >= 7 ? c : ""}</div>`;
     }).join("");
     return `<div class="stacked-row">
-      <div class="sub-label"><strong>${s.code}</strong><span title="${s.name}">${s.name}</span></div>
+      <div class="stacked-meta">
+        <div><strong>${s.code}</strong> <span class="sname">${s.name}</span></div>
+        <span class="spass">${s.passPct}% pass</span>
+      </div>
       <div class="stacked-track">${segs}</div>
-      <div class="pass-col" style="text-align:right;font-size:0.8rem;"><strong>${s.passPct}%</strong> pass</div>
     </div>`;
   }).join("");
 
   document.getElementById("avgBars").innerHTML = subs.map(s => {
     const col = s.avgGP >= 8 ? "#059669" : (s.avgGP >= 7 ? "#34d399" : "#d97706");
-    return `<div class="bar-row" title="${s.name} (Appeared: ${s.total})">
-      <strong>${s.code}</strong>
+    return `<div class="bar-row">
+      <div class="bar-meta">
+        <strong>${s.code}</strong>
+        <span><b>${s.avgGP.toFixed(2)}</b> &bull; <span style="color:${s.u ? "#dc2626" : "#52705e"};font-weight:700">${s.u} U</span></span>
+      </div>
       <div class="bar-track"><div class="bar-fill" style="width:${(s.avgGP/10)*100}%;background:${col}"></div></div>
-      <span class="bar-stat" style="text-align:right;">${s.avgGP.toFixed(2)} &bull; <span style="color:${s.u ? "#dc2626" : "#4b6b56"};font-weight:600;">${s.u} U</span></span>
     </div>`;
   }).join("");
 
@@ -546,20 +902,20 @@ function render() {
   const oneU = pub.filter(s => s.arrears === 1).length;
   const twoU = pub.filter(s => s.arrears === 2).length;
   const threePlusU = pub.filter(s => s.arrears >= 3).length;
-  document.getElementById("arrearKpis").innerHTML = `
-    <div class="kpi"><div class="label">All Clear (Published)</div><div class="value" style="color:var(--green-700)">${st.allClear}</div><div class="sub">${st.clearPct} of published</div></div>
-    <div class="kpi kpi-red"><div class="label">Students with Arrear (U)</div><div class="value" style="color:var(--red)">${st.withU}</div><div class="sub">${st.totalU} total U grades</div></div>
-    <div class="kpi kpi-amber"><div class="label">1 Arrear (Single U)</div><div class="value" style="color:var(--amber)">${oneU}</div><div class="sub">students</div></div>
-    <div class="kpi kpi-red"><div class="label">2 Arrears (Two U)</div><div class="value" style="color:var(--red)">${twoU}</div><div class="sub">students</div></div>
-    <div class="kpi kpi-red"><div class="label">3+ Arrears</div><div class="value" style="color:var(--red)">${threePlusU}</div><div class="sub">students</div></div>
-    <div class="kpi kpi-purple"><div class="label">Withdrawal (WC)</div><div class="value" style="color:var(--purple)">${st.totalWC}</div><div class="sub">student(s)</div></div>
+  document.getElementById("arrearGrid").innerHTML = `
+    <div class="arr-box"><b style="color:var(--green-700)">${st.allClear}</b><small>All Clear</small></div>
+    <div class="arr-box"><b style="color:var(--red)">${st.withU}</b><small>With Arrear</small></div>
+    <div class="arr-box"><b style="color:var(--amber)">${oneU}</b><small>1 Arrear</small></div>
+    <div class="arr-box"><b style="color:var(--red)">${twoU}</b><small>2 Arrears</small></div>
+    <div class="arr-box"><b style="color:var(--red)">${threePlusU}</b><small>3+ Arrears</small></div>
+    <div class="arr-box"><b style="color:var(--purple)">${st.totalWC}</b><small>Withdrawal</small></div>
   `;
 
-  // Java Theory (24ITT32) vs Lab (24ITL31) Matrix
+  // Java Theory vs Lab matrix
   const tGrades = ["S","A+","A","B+","B","C+","C","U"];
   const lGrades = ["S","A+","A","B+","B","C+","C","U"];
   let tSum = 0, tCnt = 0, lSum = 0, lCnt = 0;
-  const matrixRows = tGrades.map(tg => {
+  document.querySelector("#javaMatrixTable tbody").innerHTML = tGrades.map(tg => {
     const grp = pub.filter(s => (s.grades || {})["24ITT32"] === tg);
     if (!grp.length) return "";
     grp.forEach(s => {
@@ -569,23 +925,21 @@ function render() {
     });
     const cells = lGrades.map(lg => {
       const c = grp.filter(s => (s.grades || {})["24ITL31"] === lg).length;
-      return `<td>${c > 0 ? `<span class="badge ${badgeClass(lg)}">${c}</span>` : `<span style="color:#94a3b8;">-</span>`}</td>`;
+      return `<td>${c > 0 ? `<span class="badge ${badgeClass(lg)}">${c}</span>` : `<span style="color:#cbd5e1;">—</span>`}</td>`;
     }).join("");
     return `<tr>
-      <td><span class="badge ${badgeClass(tg)}">Theory ${tg}</span></td>
+      <td><span class="badge ${badgeClass(tg)}">${tg}</span></td>
       <td><strong>${grp.length}</strong></td>
       ${cells}
     </tr>`;
   }).join("");
-  document.querySelector("#javaMatrixTable tbody").innerHTML = matrixRows;
-  const tAvg = tCnt ? (tSum / tCnt).toFixed(2) : "—";
-  const lAvg = lCnt ? (lSum / lCnt).toFixed(2) : "—";
-  document.getElementById("javaSummaryNote").textContent = `Theory Avg GP: ${tAvg} | Lab Avg GP: ${lAvg}`;
+  document.getElementById("javaSummaryNote").textContent = `Theory Avg: ${tCnt ? (tSum/tCnt).toFixed(2) : "—"} • Lab Avg: ${lCnt ? (lSum/lCnt).toFixed(2) : "—"}`;
 
-  // Pending pills
-  document.getElementById("pendingTitle").textContent = `Pending / Unpublished Roll Numbers (${pendArr.length} Students)`;
+  // Pending Roll Numbers
+  document.getElementById("pendingTitle").textContent = `Pending Roll Numbers (${pendArr.length})`;
+  document.getElementById("pendingSub").textContent = currentSec === "ALL" ? "A, B & C" : `Section ${currentSec}`;
   document.getElementById("pendingPills").innerHTML = pendArr.map(s =>
-    `<span class="roll-pill pill-amber">${s.roll}${sec === "ALL" ? " (" + s.section + ")" : ""}</span>`
+    `<span class="roll-pill">${s.roll}${currentSec === "ALL" ? " · " + s.section : ""}</span>`
   ).join("");
 }
 
