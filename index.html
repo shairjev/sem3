@@ -3,18 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dept of IT | Class: II Year 'C' — Results Analysis</title>
+  <title>Dept of IT | II Year (A, B &amp; C) — Semester 3 Results Analysis</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --red: #ef4444;
-      --amber: #f59e0b;
+      --bg: #f4f9f5;
+      --surface: #ffffff;
+      --border: #d1e7d5;
+      --text: #0f2417;
+      --muted: #4b6b56;
+      --green-900: #064e3b;
+      --green-800: #065f46;
+      --green-700: #047857;
+      --green-600: #059669;
+      --green-500: #10b981;
+      --green-100: #d1fae5;
+      --green-50: #ecfdf5;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
     }
     * { box-sizing: border-box; }
     body {
@@ -30,80 +39,114 @@
       padding: 20px;
     }
     header {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(6, 78, 59, 0.14);
     }
-    header h1 { margin: 0; font-size: 1.65rem; font-weight: 700; letter-spacing: 0.01em; }
-    header .subtitle { margin: 4px 0 0; color: var(--accent); font-size: 1.05rem; font-weight: 600; }
-    header .meta { margin: 2px 0 0; color: var(--muted); font-size: 0.86rem; }
+    header h1 { margin: 0; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.01em; }
+    header .subtitle { margin: 3px 0 0; font-size: 1.02rem; font-weight: 600; color: #a7f3d0; }
+    header .meta { margin: 2px 0 0; font-size: 0.84rem; color: #d1fae5; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, input[type="text"] {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px;
       margin-bottom: 20px;
     }
     .kpi {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--green-600);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px 16px;
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.05);
     }
-    .kpi .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi .value { font-size: 1.7rem; font-weight: 700; margin-top: 6px; }
-    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .kpi.kpi-red { border-top-color: var(--red); }
+    .kpi.kpi-amber { border-top-color: var(--amber); }
+    .kpi.kpi-purple { border-top-color: var(--purple); }
+    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .kpi .value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; color: var(--green-900); }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .grid-2 {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 16px;
       margin-bottom: 20px;
     }
     @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
       margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(6, 78, 59, 0.04);
     }
     .card h2 {
       margin: 0 0 14px;
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--green-900);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+      border-bottom: 1px solid var(--green-100);
+      padding-bottom: 8px;
     }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input[type="text"], select, button {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .table-wrap {
+      overflow-x: auto;
       border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.86rem;
-      outline: none;
+      border: 1px solid var(--border);
     }
-    button { cursor: pointer; }
-    button:hover { border-color: var(--accent); }
-    input[type="text"]:focus, select:focus { border-color: var(--accent); }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: var(--muted);
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    thead th {
+      background: var(--green-800);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 10px 8px;
+      text-align: center;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
     }
-    .legend-item { display: flex; align-items: center; gap: 6px; }
-    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    tbody td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--green-50);
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: #f8fcf9; }
+    tbody tr:hover { background: var(--green-50); }
+    tbody tr.overall-row {
+      background: var(--green-100) !important;
+      font-weight: 700;
+      color: var(--green-900);
+    }
     .stacked-row {
       display: grid;
       grid-template-columns: 195px 1fr 78px;
@@ -112,16 +155,13 @@
       margin-bottom: 12px;
       font-size: 0.84rem;
     }
-    @media (max-width: 640px) {
-      .stacked-row { grid-template-columns: 100px 1fr 64px; }
-    }
-    .sub-label strong { display: block; color: var(--text); font-size: 0.86rem; }
+    .sub-label strong { display: block; color: var(--green-900); font-size: 0.86rem; }
     .sub-label span { display: block; color: var(--muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .stacked-track {
       display: flex;
       height: 28px;
       width: 100%;
-      background: #0b1120;
+      background: #e6f4ea;
       border-radius: 6px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -133,309 +173,265 @@
       justify-content: center;
       font-size: 0.72rem;
       font-weight: 700;
-      color: #0f172a;
-      cursor: default;
+      color: #ffffff;
+      cursor: pointer;
       transition: filter 0.15s;
     }
-    .stacked-seg:hover { filter: brightness(1.18); }
-    .stacked-seg.dark-text { color: #f8fafc; }
+    .stacked-seg:hover { filter: brightness(1.12); }
+    .stacked-seg.light-text { color: #0f2417; }
     .bar-row {
       display: grid;
-      grid-template-columns: 78px 1fr 112px;
+      grid-template-columns: 78px 1fr 116px;
       align-items: center;
       gap: 10px;
       margin-bottom: 11px;
       font-size: 0.84rem;
     }
     .bar-track {
-      background: #0b1120;
+      background: #e6f4ea;
       border-radius: 6px;
       height: 22px;
       overflow: hidden;
       border: 1px solid var(--border);
     }
     .bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s ease; }
-    .table-wrap {
-      overflow-x: auto;
-      max-height: 460px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    thead th {
-      position: sticky;
-      top: 0;
-      background: #0f172a;
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.8rem;
       color: var(--muted);
-      font-weight: 600;
-      padding: 10px 8px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      white-space: nowrap;
-      z-index: 2;
     }
-    tbody td {
-      padding: 8px;
-      text-align: center;
-      border-bottom: 1px solid rgba(51,65,85,0.5);
-      white-space: nowrap;
-    }
-    tbody tr:hover { background: rgba(56,189,248,0.08); }
-    .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 0.78rem; }
-    .g-S  { background: rgba(21,128,61,0.35); color: #86efac; }
-    .g-Ap { background: rgba(34,197,94,0.22); color: #86efac; }
-    .g-A  { background: rgba(56,189,248,0.22); color: #7dd3fc; }
-    .g-Bp { background: rgba(59,130,246,0.22); color: #93c5fd; }
-    .g-B  { background: rgba(99,102,241,0.22); color: #a5b4fc; }
-    .g-Cp { background: rgba(245,158,11,0.22); color: #fcd34d; }
-    .g-C  { background: rgba(249,115,22,0.22); color: #fdba74; }
-    .g-U  { background: rgba(239,68,68,0.3); color: #fca5a5; }
-    .g-WC { background: rgba(168,85,247,0.3); color: #d8b4fe; }
-    .g-SC { background: rgba(148,163,184,0.2); color: #cbd5e1; }
-    .status-pending { background: rgba(245,158,11,0.2); color: #fcd34d; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; }
-    .status-pub { background: rgba(34,197,94,0.2); color: #86efac; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .roll-pill {
-      background: rgba(245,158,11,0.12);
-      border: 1px solid rgba(245,158,11,0.35);
-      color: #fde68a;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-    .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
-
-    /* Mobile-friendly enhancements */
-    @media (max-width: 640px) {
-      .container { padding: 12px; }
-      header { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; }
-      header h1 { font-size: 1.35rem; }
-      header .subtitle { font-size: 0.95rem; }
-      header .meta { font-size: 0.8rem; }
-      .controls { width: 100%; }
-      .controls select { width: 100%; padding: 10px 12px; font-size: 0.92rem; }
-      .kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-      .kpi { padding: 12px; }
-      .kpi .label { font-size: 0.72rem; }
-      .kpi .value { font-size: 1.35rem; }
-      .kpi .sub { font-size: 0.7rem; }
-      .kpis .kpi:last-child { grid-column: span 2; }
-      .grid-2 { gap: 12px; margin-bottom: 12px; }
-      .card { padding: 14px; margin-bottom: 14px; border-radius: 10px; }
-      .card h2 { font-size: 0.98rem; margin-bottom: 12px; }
-      .stacked-row {
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-          "label pass"
-          "track track";
-        gap: 6px 10px;
-        margin-bottom: 14px;
-      }
-      .stacked-row .sub-label { grid-area: label; min-width: 0; }
-      .stacked-row .stacked-track { grid-area: track; height: 30px; }
-      .stacked-row .pass-col { grid-area: pass; font-size: 0.8rem; }
-      .bar-row {
-        grid-template-columns: 74px 1fr;
-        grid-template-areas:
-          "code stat"
-          "track track";
-        gap: 4px 8px;
-        margin-bottom: 12px;
-      }
-      .bar-row strong { grid-area: code; }
-      .bar-row .bar-stat { grid-area: stat; text-align: right; font-size: 0.8rem; }
-      .bar-row .bar-track { grid-area: track; height: 20px; }
-      .legend { gap: 8px; font-size: 0.76rem; }
-      .roll-pill { font-size: 0.8rem; padding: 5px 10px; }
-      .note { font-size: 0.74rem; }
-    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
     .tap-info {
       display: none;
       margin-top: 10px;
       padding: 8px 12px;
-      background: #0b1120;
-      border: 1px solid var(--accent);
+      background: var(--green-50);
+      border: 1px solid var(--green-600);
       border-radius: 8px;
-      font-size: 0.8rem;
-      color: var(--text);
+      font-size: 0.82rem;
+      color: var(--green-900);
+      font-weight: 600;
     }
     .tap-info.show { display: block; }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .roll-pill {
+      background: var(--green-50);
+      border: 1px solid var(--border);
+      color: var(--green-800);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .pill-amber {
+      background: var(--amber-bg);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    .g-S  { background: #065f46; color: #ffffff; }
+    .g-Ap { background: #10b981; color: #ffffff; }
+    .g-A  { background: #34d399; color: #064e3b; }
+    .g-Bp { background: #a7f3d0; color: #064e3b; }
+    .g-B  { background: #d1fae5; color: #065f46; }
+    .g-Cp { background: #fef3c7; color: #92400e; }
+    .g-C  { background: #ffedd5; color: #9a3412; }
+    .g-U  { background: #fee2e2; color: #b91c1c; }
+    .g-WC { background: #ede9fe; color: #6d28d9; }
+    .g-SC { background: #f1f5f9; color: #475569; }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    footer {
+      text-align: center;
+      color: var(--green-800);
+      font-size: 0.88rem;
+      padding: 16px 0 8px;
+      border-top: 2px solid var(--border);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+    @media (max-width: 640px) {
+      .container { padding: 12px; }
+      header { padding: 16px; }
+      header h1 { font-size: 1.3rem; }
+      .controls { width: 100%; }
+      .controls select { width: 100%; }
+      .kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi .value { font-size: 1.35rem; }
+      .stacked-row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "label pass" "track track";
+        gap: 6px 10px;
+      }
+      .stacked-row .sub-label { grid-area: label; min-width: 0; }
+      .stacked-row .stacked-track { grid-area: track; height: 28px; }
+      .stacked-row .pass-col { grid-area: pass; }
+      .bar-row {
+        grid-template-columns: 74px 1fr;
+        grid-template-areas: "code stat" "track track";
+        gap: 4px 8px;
+      }
+      .bar-row strong { grid-area: code; }
+      .bar-row .bar-stat { grid-area: stat; text-align: right; }
+      .bar-row .bar-track { grid-area: track; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
     <div>
-      <h1>Dept of IT</h1>
-      <div class="subtitle">Class : II Year 'C'</div>
-      <div class="meta">Semester 3 Provisional Results Analysis &bull; Class Strength: 66 &bull; Report prepared by AJ</div>
+      <h1>Kongu Engineering College (Autonomous) &bull; Dept of IT</h1>
+      <div class="subtitle">II Year (Sections A, B &amp; C) — Semester 3 Provisional Results Analysis</div>
+      <div class="meta">Analysis by AJ</div>
     </div>
     <div class="controls">
-      <select id="subjectScope">
+      <select id="sectionFilter">
+        <option value="ALL">All Sections (A + B + C)</option>
+        <option value="A">Section A (001–060 + Lateral)</option>
+        <option value="B">Section B (061–120 + Lateral)</option>
+        <option value="C">Section C (104, 121–182 + Lateral)</option>
+      </select>
+      <select id="scopeFilter">
         <option value="core">Core Subjects (9)</option>
-        <option value="all">All Graded Subjects (14)</option>
+        <option value="all">All Graded Subjects</option>
       </select>
     </div>
   </header>
 
-  <section class="kpis">
-    <div class="kpi"><div class="label">Total Students</div><div class="value">65</div><div class="sub">25ITR104, 121–182, 25ITL194</div></div>
-    <div class="kpi"><div class="label">Published</div><div class="value" style="color: var(--green);">42</div><div class="sub">63.6% of class</div></div>
-    <div class="kpi"><div class="label">Not Published</div><div class="value" style="color: var(--amber);">23</div><div class="sub">36.4% pending</div></div>
-    <div class="kpi"><div class="label">Total Arrears (U)</div><div class="value" style="color: var(--red);">10</div><div class="sub">+2 WC (25ITR179)</div></div>
-    <div class="kpi"><div class="label">Avg Est. GPA</div><div class="value" style="color: var(--accent);" id="kpiAvgGpa">—</div><div class="sub">Published students</div></div>
+  <section class="kpis" id="kpiRow"></section>
+
+  <section class="card">
+    <h2>Class-wise Summary Comparison (A vs B vs C)</h2>
+    <div class="table-wrap">
+      <table id="classTable">
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Total</th>
+            <th>Published</th>
+            <th>Pending</th>
+            <th>All Clear</th>
+            <th>With Arrear (U)</th>
+            <th>Total U Grades</th>
+            <th>WC</th>
+            <th>Avg GPA</th>
+            <th>All-Clear %</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="grid-2">
     <div class="card">
-      <h2>
-        <span>Subject-wise Grade Breakdown</span>
-      </h2>
+      <h2><span>Subject-wise Grade Breakdown</span></h2>
       <div id="stackedChart"></div>
-      <div class="legend" id="legendStacked"></div>
+      <div class="legend" id="legendBox"></div>
       <div class="tap-info" id="tapInfo"></div>
     </div>
     <div class="card">
       <h2>Subject Average Grade Point &amp; Arrears</h2>
       <div id="avgBars"></div>
-      <div class="note">Color guide: <span style="color:#22c55e;">Green &ge; 8.0</span> &bull; <span style="color:#38bdf8;">Blue 7.0–7.9</span> &bull; <span style="color:#f59e0b;">Amber &lt; 7.0</span></div>
+      <div class="note">Color guide: <span style="color:#059669;font-weight:600;">Dark Green &ge; 8.0</span> &bull; <span style="color:#34d399;font-weight:600;">Emerald 7.0–7.9</span> &bull; <span style="color:#d97706;font-weight:600;">Amber &lt; 7.0</span></div>
     </div>
   </section>
 
   <section class="card">
     <h2>Arrear Summary (Anonymized — No Roll Numbers)</h2>
-    <div class="kpis" style="margin-bottom:0;">
-      <div class="kpi" style="background:#0b1120;">
-        <div class="label">All Clear (Published)</div>
-        <div class="value" style="color:var(--green);">32</div>
-        <div class="sub">No arrears &amp; no WC</div>
-      </div>
-      <div class="kpi" style="background:#0b1120;">
-        <div class="label">Students with Arrear (U)</div>
-        <div class="value" style="color:var(--red);">9</div>
-        <div class="sub">10 total U grades</div>
-      </div>
-      <div class="kpi" style="background:#0b1120;">
-        <div class="label">1 Arrear (Single U)</div>
-        <div class="value" style="color:var(--amber);">8</div>
-        <div class="sub">students</div>
-      </div>
-      <div class="kpi" style="background:#0b1120;">
-        <div class="label">2 Arrears (Two U)</div>
-        <div class="value" style="color:var(--red);">1</div>
-        <div class="sub">student(s)</div>
-      </div>
-      <div class="kpi" style="background:#0b1120;">
-        <div class="label">Withdrawal (WC)</div>
-        <div class="value" style="color:#d8b4fe;">1</div>
-        <div class="sub">student (2 WC subjects)</div>
-      </div>
+    <div class="kpis" id="arrearKpis" style="margin-bottom:0;"></div>
+  </section>
+
+  <section class="card">
+    <h2>
+      <span>Java Theory (24ITT32) vs. Lab (24ITL31) — Combined Comparison Matrix</span>
+      <span class="note" id="javaSummaryNote" style="margin:0;"></span>
+    </h2>
+    <div class="table-wrap">
+      <table id="javaMatrixTable">
+        <thead>
+          <tr>
+            <th>Theory Grade (24ITT32)</th>
+            <th>Total</th>
+            <th>Lab S</th>
+            <th>Lab A+</th>
+            <th>Lab A</th>
+            <th>Lab B+</th>
+            <th>Lab B</th>
+            <th>Lab C+</th>
+            <th>Lab C</th>
+            <th>Lab U</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
     </div>
   </section>
 
   <section class="card">
-    <h2>Pending / Unpublished Roll Numbers (24 Students)</h2>
+    <h2 id="pendingTitle">Pending / Unpublished Roll Numbers</h2>
     <div class="pill-list" id="pendingPills"></div>
   </section>
-  <footer style="text-align:center;color:#94a3b8;font-size:0.85rem;padding:16px 0 8px;border-top:1px solid #334155;margin-top:8px;">
-    Report prepared by <strong>AJ</strong>
-  </footer>
+
+  <footer>Analysis by <strong>AJ</strong></footer>
 </div>
 
 <script>
-const STUDENTS = [{"roll": "MURASOLI B (1306)", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "C+", "24ITT33": "B+", "24MNT31": "SC", "24VC015": null, "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 8.0, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR104", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "C+", "24MNT31": "SC", "24VC015": null, "24VC074": null, "26CS141": "B+", "26CS160": null, "26CS177": null}, "gpa": 7.24, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR121", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": "A", "26CS160": null, "26CS177": null}, "gpa": 8.69, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR124", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": "A", "26CS160": "A", "26CS177": null}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR125", "grades": {"24GEP31": "S", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "C", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.15, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR127", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B", "24ITT33": "C+", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.33, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR128", "grades": {"24GEP31": "S", "24ITC31": "B", "24ITC32": "U", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "B", "24ITT32": "B", "24ITT33": "C+", "24MNT31": "SC", "24VC015": null, "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 5.57, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR129", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.5, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR130", "grades": {"24GEP31": "S", "24ITC31": "U", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": null, "26CS160": null, "26CS177": "A"}, "gpa": 6.63, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR131", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.98, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR133", "grades": {"24GEP31": "B+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "C+", "26CS141": "B+", "26CS160": null, "26CS177": null}, "gpa": 7.02, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR134", "grades": {"24GEP31": "S", "24ITC31": "B+", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "U", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": null, "26CS160": null, "26CS177": "B+"}, "gpa": 6.17, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR135", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "C+", "24ITT32": "B", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 5.7, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR136", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": "A", "26CS160": "A", "26CS177": null}, "gpa": 8.45, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR138", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": null, "24VC074": "C+", "26CS141": "A+", "26CS160": null, "26CS177": null}, "gpa": 8.35, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR139", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B", "24ITL31": "B+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "C", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 6.91, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR143", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": "A", "26CS160": null, "26CS177": null}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR144", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.89, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR146", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 8.02, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR150", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "C+", "26CS141": "A", "26CS160": null, "26CS177": null}, "gpa": 7.67, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR151", "grades": {"24GEP31": "A", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B", "24ITT33": "B+", "24MNT31": "SC", "24VC015": "A+", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR152", "grades": {"24GEP31": "S", "24ITC31": "B+", "24ITC32": "B", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "C", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": "B+", "26CS160": null, "26CS177": null}, "gpa": 6.77, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR153", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.8, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR154", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "A+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": "A+", "26CS160": null, "26CS177": null}, "gpa": 6.81, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR155", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B+", "24MNT31": "SC", "24VC015": null, "24VC074": "B", "26CS141": "A", "26CS160": null, "26CS177": null}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR157", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B+", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": "B+", "26CS160": null, "26CS177": null}, "gpa": 6.15, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR160", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "B+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "U", "24MNT31": "SC", "24VC015": null, "24VC074": "C+", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 6.09, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR161", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "C+", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.43, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR163", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "C+", "24ITT32": "A", "24ITT33": "U", "24MNT31": "SC", "24VC015": "A+", "24VC074": null, "26CS141": "A", "26CS160": null, "26CS177": null}, "gpa": 6.77, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR165", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 8.3, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR166", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.37, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR167", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 8.26, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR168", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.76, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR169", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "C", "24ITT33": "C+", "24MNT31": "SC", "24VC015": "S", "24VC074": null, "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.13, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR171", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "B+", "24ITT33": "C", "24MNT31": "SC", "24VC015": null, "24VC074": "B", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 6.76, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR172", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A+", "24ITL31": "S", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": "A+", "24VC074": null, "26CS141": "A", "26CS160": null, "26CS177": null}, "gpa": 8.58, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR173", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC015": null, "24VC074": "A", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 8.22, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR176", "grades": {"24GEP31": "S", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC015": null, "24VC074": "C+", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.39, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR177", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "C+", "24MNT31": "SC", "24VC015": null, "24VC074": "C+", "26CS141": null, "26CS160": null, "26CS177": null}, "gpa": 7.7, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR179", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "WC", "24ITT32": "C+", "24ITT33": "WC", "24MNT31": "SC", "24VC015": null, "24VC074": "B+", "26CS141": null, "26CS160": null, "26CS177": "B+"}, "gpa": 7.21, "arrears": 0, "wcs": 2, "status": "Published"}, {"roll": "25ITR180", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "C", "24ITT33": "U", "24MNT31": "SC", "24VC015": null, "24VC074": "C+", "26CS141": "B+", "26CS160": null, "26CS177": null}, "gpa": 4.81, "arrears": 2, "wcs": 0, "status": "Published"}, {"roll": "25ITR182", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "C", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "C", "24ITT33": "B", "24MNT31": "SC", "24VC015": null, "24VC074": "B", "26CS141": "B+", "26CS160": null, "26CS177": null}, "gpa": 6.92, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR122", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR123", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR126", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR132", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR137", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR140", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR141", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR142", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR145", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR147", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR148", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR149", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR156", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR158", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR159", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR162", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR164", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR170", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR174", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR175", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR178", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR181", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL194", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}];
-const SUBJECTS = [{"code": "24GEP31", "name": "Mini Project - I", "isCore": true, "appeared": 42, "avgGP": 9.07, "passPct": 100.0, "counts": {"S": 9, "A+": 28, "A": 4, "B+": 1, "B": 0, "C+": 0, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "24ITC31", "name": "Full Stack Development", "isCore": true, "appeared": 42, "avgGP": 6.75, "passPct": 88.1, "counts": {"S": 0, "A+": 6, "A": 16, "B+": 8, "B": 7, "C+": 0, "C": 0, "U": 5, "WC": 0}, "arrears": 5, "wcs": 0}, {"code": "24ITC32", "name": "Advanced Data Structures", "isCore": true, "appeared": 42, "avgGP": 7.58, "passPct": 97.6, "counts": {"S": 0, "A+": 6, "A": 22, "B+": 8, "B": 5, "C+": 0, "C": 0, "U": 1, "WC": 0}, "arrears": 1, "wcs": 0}, {"code": "24ITL31", "name": "Programming in Java Lab", "isCore": true, "appeared": 42, "avgGP": 8.21, "passPct": 100.0, "counts": {"S": 9, "A+": 7, "A": 18, "B+": 1, "B": 0, "C+": 6, "C": 1, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "24ITL32", "name": "Design Thinking Lab", "isCore": true, "appeared": 42, "avgGP": 9.07, "passPct": 100.0, "counts": {"S": 3, "A+": 39, "A": 0, "B+": 0, "B": 0, "C+": 0, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "24ITL33", "name": "Animation Lab", "isCore": true, "appeared": 42, "avgGP": 9.33, "passPct": 100.0, "counts": {"S": 17, "A+": 22, "A": 3, "B+": 0, "B": 0, "C+": 0, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "24ITT31", "name": "Info Theory & Coding", "isCore": true, "appeared": 42, "avgGP": 6.94, "passPct": 97.6, "counts": {"S": 0, "A+": 0, "A": 15, "B+": 10, "B": 9, "C+": 6, "C": 0, "U": 1, "WC": 1}, "arrears": 1, "wcs": 1}, {"code": "24ITT32", "name": "Programming in Java", "isCore": true, "appeared": 42, "avgGP": 7.24, "passPct": 100.0, "counts": {"S": 0, "A+": 9, "A": 9, "B+": 9, "B": 4, "C+": 7, "C": 4, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "24ITT33", "name": "Computer Organization", "isCore": true, "appeared": 42, "avgGP": 6.13, "passPct": 92.7, "counts": {"S": 0, "A+": 0, "A": 6, "B+": 7, "B": 15, "C+": 7, "C": 3, "U": 3, "WC": 1}, "arrears": 3, "wcs": 1}, {"code": "24VC015", "name": "Value Added Course 015", "isCore": false, "appeared": 12, "avgGP": 9.75, "passPct": 100.0, "counts": {"S": 9, "A+": 3, "A": 0, "B+": 0, "B": 0, "C+": 0, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "24VC074", "name": "Linux & Shell Scripting", "isCore": false, "appeared": 27, "avgGP": 6.98, "passPct": 100.0, "counts": {"S": 0, "A+": 0, "A": 8, "B+": 9, "B": 3, "C+": 7, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "26CS141", "name": "Privacy & Security (OSM)", "isCore": false, "appeared": 16, "avgGP": 7.75, "passPct": 100.0, "counts": {"S": 0, "A+": 2, "A": 8, "B+": 6, "B": 0, "C+": 0, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "26CS160", "name": "Industry 4.0 & IIoT", "isCore": false, "appeared": 2, "avgGP": 8.0, "passPct": 100.0, "counts": {"S": 0, "A+": 0, "A": 2, "B+": 0, "B": 0, "C+": 0, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}, {"code": "26CS177", "name": "Elective 26CS177", "isCore": false, "appeared": 3, "avgGP": 7.33, "passPct": 100.0, "counts": {"S": 0, "A+": 0, "A": 1, "B+": 2, "B": 0, "C+": 0, "C": 0, "U": 0, "WC": 0}, "arrears": 0, "wcs": 0}];
-const ALL_COLS = ["24GEP31", "24ITC31", "24ITC32", "24ITL31", "24ITL32", "24ITL33", "24ITT31", "24ITT32", "24ITT33", "24MNT31", "24VC015", "24VC074", "26CS141", "26CS160", "26CS177"];
-const GRADE_ORDER = ["S", "A+", "A", "B+", "B", "C+", "C", "U", "WC"];
-const GRADE_COLORS = {
-  "S": "#15803d", "A+": "#22c55e", "A": "#38bdf8",
-  "B+": "#3b82f6", "B": "#6366f1", "C+": "#f59e0b",
-  "C": "#f97316", "U": "#ef4444", "WC": "#a855f7"
+const ALL_DATA = [{"roll": "25ITR001", "section": "A", "grades": {"24VC015": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR002", "section": "A", "grades": {"24VC015": "S", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.83, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR003", "section": "A", "grades": {"24VC015": "A+", "26CS141": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.28, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR004", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR005", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR006", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR007", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR008", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.19, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR009", "section": "A", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "U", "24ITC31": "U", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.66, "arrears": 2, "wcs": 0, "status": "Published"}, {"roll": "25ITR010", "section": "A", "grades": {"24VC015": "S", "24ITT31": "A+", "24ITT32": "B+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.4, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR011", "section": "A", "grades": {"24VC015": "S", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.02, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR012", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR013", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR014", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR015", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR016", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.55, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR017", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR018", "section": "A", "grades": {"24VC074": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.87, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR019", "section": "A", "grades": {"24VC074": "B+", "26CS183": "B", "24ITT31": "A", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR020", "section": "A", "grades": {"24VC015": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.49, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR021", "section": "A", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.43, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR022", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.96, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR023", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR024", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A+", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.68, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR025", "section": "A", "grades": {"24VC015": "S", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.87, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR026", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR027", "section": "A", "grades": {"24VC015": "A+", "26CS141": "A", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "U", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.47, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR028", "section": "A", "grades": {"24VC015": "A", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "C", "24ITC31": "B+", "24ITC32": "U", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.85, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR029", "section": "A", "grades": {"24VC074": "B", "24ITT31": "B", "24ITT32": "U", "24ITT33": "C", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.4, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR031", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.7, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR032", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.45, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR033", "section": "A", "grades": {"24VC074": "B", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR034", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "U", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.6, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR035", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR036", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR037", "section": "A", "grades": {"24VC074": "B+", "24ITT31": "A+", "24ITT32": "A+", "24ITT33": "A+", "24ITC31": "S", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 9.15, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR038", "section": "A", "grades": {"24VC015": "A+", "26CS183": "B+", "24ITT31": "B", "24ITT32": "C", "24ITT33": "C", "24ITC31": "B", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.81, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR039", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "C", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.34, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR040", "section": "A", "grades": {"24VC074": "C", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR041", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.64, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR042", "section": "A", "grades": {"24VC074": "C+", "26CS183": "B+", "24ITT31": "A+", "24ITT32": "A+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR043", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR044", "section": "A", "grades": {"24VC015": "A", "24ITT31": "C+", "24ITT32": "U", "24ITT33": "C+", "24ITC31": "C+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.21, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR045", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR046", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR047", "section": "A", "grades": {"24VC074": "B", "24ITT31": "B", "24ITT32": "C", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.34, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR048", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR049", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR050", "section": "A", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.87, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR051", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR052", "section": "A", "grades": {"24VC015": "A+", "26CS141": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "A+", "24GEP31": "A+"}, "gpa": 8.21, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR053", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR054", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "C+", "24ITT32": "U", "24ITT33": "U", "24ITC31": "B+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.62, "arrears": 2, "wcs": 0, "status": "Published"}, {"roll": "25ITR055", "section": "A", "grades": {"24VC015": "A+", "24ITT31": "B+", "24ITT32": "C+", "24ITT33": "C+", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.36, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR056", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR057", "section": "A", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24GEO01": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR058", "section": "A", "grades": {"24VC074": "B+", "26CS141": "A", "24ITT31": "A+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.64, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR059", "section": "A", "grades": {"24VC074": "C+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.77, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR060", "section": "A", "grades": {"24VC015": "A", "24ITT31": "U", "24ITT32": "U", "24ITT33": "U", "24ITC31": "U", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 3.51, "arrears": 4, "wcs": 0, "status": "Published"}, {"roll": "25ITL183", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL184", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL185", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL190", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL193", "section": "A", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR061", "section": "B", "grades": {"26CS141": "A", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.4, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR062", "section": "B", "grades": {"24VC074": "B+", "26CS141": "B+", "26CS160": "B+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "B+", "24ITC31": "B", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.48, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR063", "section": "B", "grades": {"24VC074": "C", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.3, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR064", "section": "B", "grades": {"26CS141": "A", "26CS177": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR065", "section": "B", "grades": {"24VC074": "A", "26CS141": "A", "24ITT31": "B", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.77, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR066", "section": "B", "grades": {"24VC074": "C", "26CS141": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR067", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "U", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.45, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR068", "section": "B", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "A+", "24GEP31": "A+"}, "gpa": 8.28, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR069", "section": "B", "grades": {"24VC074": "C+", "26CS141": "A", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "C+", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24GEO01": "A", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A"}, "gpa": 7.7, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR070", "section": "B", "grades": {"26CS141": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.23, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR071", "section": "B", "grades": {"26CS141": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.6, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR072", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A+", "24MNT31": "SC", "24GEO05": "A+", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.09, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR073", "section": "B", "grades": {"24VC074": "B", "26CS141": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.72, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR074", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR075", "section": "B", "grades": {"24ITT31": "C", "24ITT32": "C+", "24ITT33": "C+", "24ITC31": "U", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.83, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR076", "section": "B", "grades": {"26CS177": "B", "24ITT31": "C+", "24ITT32": "B", "24ITT33": "U", "24ITC31": "U", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 5.34, "arrears": 2, "wcs": 0, "status": "Published"}, {"roll": "25ITR077", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.98, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR078", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR079", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR080", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A+", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.48, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR081", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR082", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR083", "section": "B", "grades": {"24VC074": "C+", "26CS141": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "U", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.28, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR084", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR085", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR086", "section": "B", "grades": {"24VC074": "B+", "26CS141": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR087", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.49, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR089", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR090", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.55, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR091", "section": "B", "grades": {"26CS141": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.66, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR092", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR093", "section": "B", "grades": {"24VC074": "C+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.32, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR094", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR095", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR096", "section": "B", "grades": {"24VC074": "C", "26CS141": "A", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "C+", "24ITC31": "C+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 6.82, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR097", "section": "B", "grades": {"26CS177": "A", "24ITT31": "C", "24ITT32": "B+", "24ITT33": "C", "24ITC31": "C+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.04, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR098", "section": "B", "grades": {"24VC074": "B+", "26CS141": "A", "24ITT31": "C+", "24ITT32": "B+", "24ITT33": "B+", "24ITC31": "B", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.41, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR099", "section": "B", "grades": {"24ITT31": "C+", "24ITT32": "C+", "24ITT33": "B", "24ITC31": "B", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.12, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR100", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR101", "section": "B", "grades": {"24VC074": "A+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.49, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR102", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR103", "section": "B", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 8.17, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR105", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR106", "section": "B", "grades": {"24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.61, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR107", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR108", "section": "B", "grades": {"26CS141": "A", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "B+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.72, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR109", "section": "B", "grades": {"24VC074": "A", "24ITT31": "U", "24ITT32": "A", "24ITT33": "A", "24ITC31": "B+", "24ITC32": "B", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A"}, "gpa": 6.81, "arrears": 1, "wcs": 0, "status": "Published"}, {"roll": "25ITR110", "section": "B", "grades": {"24VC074": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B+", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.66, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR111", "section": "B", "grades": {"24VC074": "A", "26CS141": "A", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR112", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR113", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "B+", "24ITC31": "B+", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "B", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 7.61, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR114", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITR115", "section": "B", "grades": {"24VC074": "A+", "26CS141": "B+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.26, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR116", "section": "B", "grades": {"24VC074": "B", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "A", "24ITC31": "C+", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.94, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR117", "section": "B", "grades": {"24ITT31": "A", "24ITT32": "B", "24ITT33": "B", "24ITC31": "A", "24ITC32": "B+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "S", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR118", "section": "B", "grades": {"24VC074": "A+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "S"}, "gpa": 8.47, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR119", "section": "B", "grades": {"24VC074": "B+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24ITC31": "A", "24ITC32": "A", "24MNT31": "SC", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.28, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITR120", "section": "B", "grades": {"24ITT31": "B", "24ITT32": "A", "24ITT33": "B", "24ITC31": "A", "24ITC32": "A+", "24MNT31": "SC", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24GEP31": "A+"}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published"}, {"roll": "25ITL187", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL189", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL191", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL192", "section": "B", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending"}, {"roll": "25ITL188", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "C+", "24ITT33": "B+", "24MNT31": "SC"}, "gpa": 8.0, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR104", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "C+", "24MNT31": "SC", "26CS141": "B+"}, "gpa": 7.24, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR121", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": "S", "26CS141": "A"}, "gpa": 8.69, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR124", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC074": "A", "26CS141": "A", "26CS160": "A"}, "gpa": 8.38, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR125", "grades": {"24GEP31": "S", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "C", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.15, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR127", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B", "24ITT33": "C+", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.33, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR128", "grades": {"24GEP31": "S", "24ITC31": "B", "24ITC32": "U", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "B", "24ITT32": "B", "24ITT33": "C+", "24MNT31": "SC"}, "gpa": 5.57, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR129", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "A"}, "gpa": 7.5, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR130", "grades": {"24GEP31": "S", "24ITC31": "U", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+", "26CS177": "A"}, "gpa": 6.63, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR131", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.98, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR133", "grades": {"24GEP31": "B+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "C+", "26CS141": "B+"}, "gpa": 7.02, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR134", "grades": {"24GEP31": "S", "24ITC31": "B+", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "U", "24ITT32": "B+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+", "26CS177": "B+"}, "gpa": 6.17, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR135", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A", "24ITT31": "C+", "24ITT32": "B", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 5.7, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR136", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "A", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24MNT31": "SC", "24VC074": "A", "26CS141": "A", "26CS160": "A"}, "gpa": 8.45, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR138", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC074": "C+", "26CS141": "A+"}, "gpa": 8.35, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR139", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B", "24ITL31": "B+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "C", "24MNT31": "SC", "24VC074": "A"}, "gpa": 6.91, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR143", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S", "26CS141": "A"}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR144", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.89, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR146", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B", "24MNT31": "SC", "24VC074": "A"}, "gpa": 8.02, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR150", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "C+", "26CS141": "A"}, "gpa": 7.67, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR151", "grades": {"24GEP31": "A", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B", "24ITT33": "B+", "24MNT31": "SC", "24VC015": "A+"}, "gpa": 7.85, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR152", "grades": {"24GEP31": "S", "24ITC31": "B+", "24ITC32": "B", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "C", "24MNT31": "SC", "24VC074": "A", "26CS141": "B+"}, "gpa": 6.77, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR153", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.8, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR154", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "A+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "B+", "26CS141": "A+"}, "gpa": 6.81, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR155", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "B", "26CS141": "A"}, "gpa": 8.13, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR157", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B+", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "A", "24ITT33": "C+", "24MNT31": "SC", "24VC074": "B+", "26CS141": "B+"}, "gpa": 6.15, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR160", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "B+", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "C+", "24ITT32": "C+", "24ITT33": "U", "24MNT31": "SC", "24VC074": "C+"}, "gpa": 6.09, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR161", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "C+", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 7.43, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR163", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "A+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "C+", "24ITT32": "A", "24ITT33": "U", "24MNT31": "SC", "24VC015": "A+", "26CS141": "A"}, "gpa": 6.77, "arrears": 1, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR165", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "A", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 8.3, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR166", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B", "24ITT32": "C+", "24ITT33": "B", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.37, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR167", "grades": {"24GEP31": "A+", "24ITC31": "A+", "24ITC32": "A+", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "A", "24ITT32": "A", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "A"}, "gpa": 8.26, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR168", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B+"}, "gpa": 7.76, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR169", "grades": {"24GEP31": "A", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "C", "24ITT33": "C+", "24MNT31": "SC", "24VC015": "S"}, "gpa": 7.13, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR171", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "B+", "24ITT33": "C", "24MNT31": "SC", "24VC074": "B"}, "gpa": 6.76, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR172", "grades": {"24GEP31": "A+", "24ITC31": "A", "24ITC32": "A+", "24ITL31": "S", "24ITL32": "S", "24ITL33": "S", "24ITT31": "A", "24ITT32": "A+", "24ITT33": "A", "24MNT31": "SC", "24VC015": "A+", "26CS141": "A"}, "gpa": 8.58, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR173", "grades": {"24GEP31": "S", "24ITC31": "A+", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "A", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "A"}, "gpa": 8.22, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR176", "grades": {"24GEP31": "S", "24ITC31": "A", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B", "24ITT32": "B+", "24ITT33": "B+", "24MNT31": "SC", "24VC074": "C+"}, "gpa": 7.39, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR177", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "A", "24ITL31": "S", "24ITL32": "A+", "24ITL33": "S", "24ITT31": "B+", "24ITT32": "A+", "24ITT33": "C+", "24MNT31": "SC", "24VC074": "C+"}, "gpa": 7.7, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR179", "grades": {"24GEP31": "A+", "24ITC31": "B+", "24ITC32": "B+", "24ITL31": "A", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "WC", "24ITT32": "C+", "24ITT33": "WC", "24MNT31": "SC", "24VC074": "B+", "26CS177": "B+"}, "gpa": 7.21, "arrears": 0, "wcs": 2, "status": "Published", "section": "C"}, {"roll": "25ITR180", "grades": {"24GEP31": "A+", "24ITC31": "U", "24ITC32": "B", "24ITL31": "C+", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "C+", "24ITT32": "C", "24ITT33": "U", "24MNT31": "SC", "24VC074": "C+", "26CS141": "B+"}, "gpa": 4.81, "arrears": 2, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR182", "grades": {"24GEP31": "A+", "24ITC31": "B", "24ITC32": "A", "24ITL31": "C", "24ITL32": "A+", "24ITL33": "A+", "24ITT31": "B+", "24ITT32": "C", "24ITT33": "B", "24MNT31": "SC", "24VC074": "B", "26CS141": "B+"}, "gpa": 6.92, "arrears": 0, "wcs": 0, "status": "Published", "section": "C"}, {"roll": "25ITR122", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR123", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR126", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR132", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR137", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR140", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR141", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR142", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR145", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR147", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR148", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR149", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR156", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR158", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR159", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR162", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR164", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR170", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR174", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR175", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR178", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITR181", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}, {"roll": "25ITL194", "grades": {}, "gpa": null, "arrears": 0, "wcs": 0, "status": "Pending", "section": "C"}];
+
+const CORE_CODES = new Set([
+  "24GEP31","24ITC31","24ITC32","24ITL31","24ITL32","24ITL33","24ITT31","24ITT32","24ITT33"
+]);
+const SUB_NAMES = {
+  "24GEP31": "Mini Project - I",
+  "24ITC31": "Full Stack Development",
+  "24ITC32": "Advanced Data Structures",
+  "24ITL31": "Programming in Java Lab",
+  "24ITL32": "Design Thinking Lab",
+  "24ITL33": "Animation Lab",
+  "24ITT31": "Info Theory & Coding",
+  "24ITT32": "Programming in Java",
+  "24ITT33": "Computer Organization",
+  "24VC015": "Value Added Course 015",
+  "24VC074": "Linux & Shell Scripting",
+  "26CS141": "Privacy & Security (OSM)",
+  "26CS160": "Industry 4.0 & IIoT",
+  "26CS177": "Elective 26CS177",
+  "26CS183": "Elective 26CS183",
+  "24GEO01": "Open Elective 01",
+  "24GEO05": "Open Elective 05"
 };
-const DARK_TEXT_GRADES = new Set(["S", "B+", "B", "U", "WC"]);
+const GRADE_ORDER = ["S","A+","A","B+","B","C+","C","U","WC"];
+const GRADE_COLORS = {
+  "S": "#065f46",
+  "A+": "#10b981",
+  "A": "#34d399",
+  "B+": "#6ee7b7",
+  "B": "#a7f3d0",
+  "C+": "#fbbf24",
+  "C": "#f97316",
+  "U": "#ef4444",
+  "WC": "#8b5cf6"
+};
+const LIGHT_TEXT = new Set(["A","B+","B","C+"]);
+const GP_MAP = {"S":10,"A+":9,"A":8,"B+":7,"B":6.5,"C+":6,"C":5,"U":0};
 
-// KPI Avg GPA
-const pubGpas = STUDENTS.filter(s => s.gpa !== null).map(s => s.gpa);
-document.getElementById("kpiAvgGpa").textContent = (pubGpas.reduce((a, b) => a + b, 0) / pubGpas.length).toFixed(2);
+document.getElementById("legendBox").innerHTML = GRADE_ORDER.map(g =>
+  `<span class="legend-item"><span class="legend-dot" style="background:${GRADE_COLORS[g]}"></span>${g}</span>`
+).join("");
 
-// Legend
-const legendEl = document.getElementById("legendStacked");
-GRADE_ORDER.forEach(g => {
-  const item = document.createElement("span");
-  item.className = "legend-item";
-  item.innerHTML = `<span class="legend-dot" style="background:${GRADE_COLORS[g]}"></span>${g}`;
-  legendEl.appendChild(item);
-});
-
-// Pending pills
-const pendingDiv = document.getElementById("pendingPills");
-STUDENTS.filter(s => s.status === "Pending").forEach(s => {
-  const span = document.createElement("span");
-  span.className = "roll-pill";
-  span.textContent = s.roll;
-  pendingDiv.appendChild(span);
-});
-
-function badgeClass(g) {
-  if (!g) return "";
-  if (g === "A+") return "g-Ap";
-  if (g === "B+") return "g-Bp";
-  if (g === "C+") return "g-Cp";
-  return "g-" + g;
-}
-
-function renderStackedChart() {
-  const scope = document.getElementById("subjectScope").value;
-  const subs = (scope === "core" ? SUBJECTS.filter(s => s.isCore) : SUBJECTS).slice().sort((a, b) => b.avgGP - a.avgGP);
-  const container = document.getElementById("stackedChart");
-
-  container.innerHTML = subs.map(s => {
-    const total = s.appeared || 1;
-    const segments = GRADE_ORDER.map(g => {
-      const c = s.counts[g] || 0;
-      if (c <= 0) return "";
-      const pct = (c / total) * 100;
-      const cls = DARK_TEXT_GRADES.has(g) ? "stacked-seg dark-text" : "stacked-seg";
-      const label = pct >= 7 ? `${c}` : "";
-      return `<div class="${cls}" style="width:${pct}%;background:${GRADE_COLORS[g]}" title="${s.code} — ${s.name} | Grade ${g}: ${c} student(s) (${pct.toFixed(1)}%)" data-info="${s.code} (${s.name}) — Grade ${g}: ${c} student(s), ${pct.toFixed(1)}%">${label}</div>`;
-    }).join("");
-
-    return `<div class="stacked-row">
-      <div class="sub-label">
-        <strong>${s.code}</strong>
-        <span title="${s.name}">${s.name}</span>
-      </div>
-      <div class="stacked-track">${segments}</div>
-      <div class="pass-col" style="text-align:right;font-size:0.8rem;color:#cbd5e1;">
-        <strong>${s.passPct}%</strong> pass
-      </div>
-    </div>`;
-  }).join("");
-}
-
-function renderAvgBars() {
-  const scope = document.getElementById("subjectScope").value;
-  const subs = (scope === "core" ? SUBJECTS.filter(s => s.isCore) : SUBJECTS).slice().sort((a, b) => b.avgGP - a.avgGP);
-  const container = document.getElementById("avgBars");
-  container.innerHTML = subs.map(s => {
-    const color = s.avgGP >= 8 ? "#22c55e" : (s.avgGP >= 7 ? "#38bdf8" : "#f59e0b");
-    const pct = (s.avgGP / 10) * 100;
-    const arrTxt = s.arrears > 0 ? `<span style="color:#fca5a5;">${s.arrears} U</span>` : `0 U`;
-    return `<div class="bar-row" title="${s.name} (Appeared: ${s.appeared})">
-      <strong>${s.code}</strong>
-      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
-      <span class="bar-stat" style="text-align:right;color:#cbd5e1;">${s.avgGP.toFixed(2)} &bull; ${arrTxt}</span>
-    </div>`;
-  }).join("");
-}
-
-document.getElementById("subjectScope").addEventListener("change", () => { renderStackedChart(); renderAvgBars(); });
-
-renderStackedChart();
-renderAvgBars();
-
+document.getElementById("sectionFilter").addEventListener("change", render);
+document.getElementById("scopeFilter").addEventListener("change", render);
 document.getElementById("stackedChart").addEventListener("click", (e) => {
   const seg = e.target.closest(".stacked-seg");
   const info = document.getElementById("tapInfo");
@@ -444,6 +440,156 @@ document.getElementById("stackedChart").addEventListener("click", (e) => {
     info.classList.add("show");
   }
 });
+
+function badgeClass(g) {
+  if (g === "A+") return "g-Ap";
+  if (g === "B+") return "g-Bp";
+  if (g === "C+") return "g-Cp";
+  return "g-" + g;
+}
+
+function statsFor(arr) {
+  const pub = arr.filter(s => s.status === "Published");
+  const pend = arr.length - pub.length;
+  const allClear = pub.filter(s => s.arrears === 0 && s.wcs === 0).length;
+  const withU = pub.filter(s => s.arrears > 0).length;
+  const totalU = pub.reduce((a, s) => a + (s.arrears || 0), 0);
+  const totalWC = pub.filter(s => s.wcs > 0).length;
+  const gpas = pub.map(s => s.gpa).filter(v => v !== null && v !== undefined);
+  const avgGpa = gpas.length ? (gpas.reduce((a, b) => a + b, 0) / gpas.length).toFixed(2) : "—";
+  const clearPct = pub.length ? ((allClear / pub.length) * 100).toFixed(1) + "%" : "—";
+  const pubPct = arr.length ? ((pub.length / arr.length) * 100).toFixed(1) + "%" : "0%";
+  const pendPct = arr.length ? ((pend / arr.length) * 100).toFixed(1) + "%" : "0%";
+  return { total: arr.length, pub: pub.length, pend, allClear, withU, totalU, totalWC, avgGpa, clearPct, pubPct, pendPct };
+}
+
+function render() {
+  const sec = document.getElementById("sectionFilter").value;
+  const scope = document.getElementById("scopeFilter").value;
+  const filtered = sec === "ALL" ? ALL_DATA : ALL_DATA.filter(s => s.section === sec);
+  const pub = filtered.filter(s => s.status === "Published");
+  const pendArr = filtered.filter(s => s.status !== "Published");
+  const st = statsFor(filtered);
+
+  document.getElementById("kpiRow").innerHTML = `
+    <div class="kpi"><div class="label">Total Students</div><div class="value">${st.total}</div><div class="sub">${sec === "ALL" ? "Sections A, B & C" : "Section " + sec}</div></div>
+    <div class="kpi"><div class="label">Published</div><div class="value" style="color:var(--green-700)">${st.pub}</div><div class="sub">${st.pubPct} of total</div></div>
+    <div class="kpi kpi-amber"><div class="label">Not Published</div><div class="value" style="color:var(--amber)">${st.pend}</div><div class="sub">${st.pendPct} pending</div></div>
+    <div class="kpi kpi-red"><div class="label">Total Arrears (U)</div><div class="value" style="color:var(--red)">${st.totalU}</div><div class="sub">${st.withU} student(s)</div></div>
+    <div class="kpi"><div class="label">Avg Est. GPA</div><div class="value" style="color:var(--green-600)">${st.avgGpa}</div><div class="sub">Published students</div></div>
+  `;
+
+  // Class-wise table
+  const tbody = document.querySelector("#classTable tbody");
+  tbody.innerHTML = ["A","B","C","ALL"].map(k => {
+    const r = statsFor(k === "ALL" ? ALL_DATA : ALL_DATA.filter(s => s.section === k));
+    const cls = k === "ALL" ? "overall-row" : "";
+    return `<tr class="${cls}">
+      <td><strong>${k === "ALL" ? "Overall (A+B+C)" : "Section " + k}</strong></td>
+      <td>${r.total}</td>
+      <td>${r.pub}</td>
+      <td>${r.pend}</td>
+      <td style="color:var(--green-700);font-weight:700;">${r.allClear}</td>
+      <td style="color:var(--red);font-weight:700;">${r.withU}</td>
+      <td>${r.totalU}</td>
+      <td>${r.totalWC}</td>
+      <td style="color:var(--green-800);font-weight:700;">${r.avgGpa}</td>
+      <td><strong>${r.clearPct}</strong></td>
+    </tr>`;
+  }).join("");
+
+  // Subject aggregation
+  const subMap = {};
+  pub.forEach(s => {
+    Object.entries(s.grades || {}).forEach(([code, g]) => {
+      if (!g || g === "SC") return;
+      if (scope === "core" && !CORE_CODES.has(code)) return;
+      if (!subMap[code]) subMap[code] = { code, name: SUB_NAMES[code] || code, counts: {}, total: 0, gpSum: 0, gpCnt: 0, u: 0 };
+      const x = subMap[code];
+      x.counts[g] = (x.counts[g] || 0) + 1;
+      x.total++;
+      if (g in GP_MAP) { x.gpSum += GP_MAP[g]; x.gpCnt++; }
+      if (g === "U") x.u++;
+    });
+  });
+  const subs = Object.values(subMap).map(x => ({
+    ...x,
+    avgGP: x.gpCnt ? x.gpSum / x.gpCnt : 0,
+    passPct: x.total ? (((x.total - x.u) / x.total) * 100).toFixed(1) : "0.0"
+  })).sort((a, b) => b.avgGP - a.avgGP);
+
+  document.getElementById("stackedChart").innerHTML = subs.map(s => {
+    const segs = GRADE_ORDER.map(g => {
+      const c = s.counts[g] || 0;
+      if (!c) return "";
+      const pct = (c / s.total) * 100;
+      const cls = LIGHT_TEXT.has(g) ? "stacked-seg light-text" : "stacked-seg";
+      return `<div class="${cls}" style="width:${pct}%;background:${GRADE_COLORS[g]}" title="${s.code} | ${g}: ${c} (${pct.toFixed(1)}%)" data-info="${s.code} (${s.name}) — Grade ${g}: ${c} student(s), ${pct.toFixed(1)}%">${pct >= 7 ? c : ""}</div>`;
+    }).join("");
+    return `<div class="stacked-row">
+      <div class="sub-label"><strong>${s.code}</strong><span title="${s.name}">${s.name}</span></div>
+      <div class="stacked-track">${segs}</div>
+      <div class="pass-col" style="text-align:right;font-size:0.8rem;"><strong>${s.passPct}%</strong> pass</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("avgBars").innerHTML = subs.map(s => {
+    const col = s.avgGP >= 8 ? "#059669" : (s.avgGP >= 7 ? "#34d399" : "#d97706");
+    return `<div class="bar-row" title="${s.name} (Appeared: ${s.total})">
+      <strong>${s.code}</strong>
+      <div class="bar-track"><div class="bar-fill" style="width:${(s.avgGP/10)*100}%;background:${col}"></div></div>
+      <span class="bar-stat" style="text-align:right;">${s.avgGP.toFixed(2)} &bull; <span style="color:${s.u ? "#dc2626" : "#4b6b56"};font-weight:600;">${s.u} U</span></span>
+    </div>`;
+  }).join("");
+
+  // Anonymized arrear summary
+  const oneU = pub.filter(s => s.arrears === 1).length;
+  const twoU = pub.filter(s => s.arrears === 2).length;
+  const threePlusU = pub.filter(s => s.arrears >= 3).length;
+  document.getElementById("arrearKpis").innerHTML = `
+    <div class="kpi"><div class="label">All Clear (Published)</div><div class="value" style="color:var(--green-700)">${st.allClear}</div><div class="sub">${st.clearPct} of published</div></div>
+    <div class="kpi kpi-red"><div class="label">Students with Arrear (U)</div><div class="value" style="color:var(--red)">${st.withU}</div><div class="sub">${st.totalU} total U grades</div></div>
+    <div class="kpi kpi-amber"><div class="label">1 Arrear (Single U)</div><div class="value" style="color:var(--amber)">${oneU}</div><div class="sub">students</div></div>
+    <div class="kpi kpi-red"><div class="label">2 Arrears (Two U)</div><div class="value" style="color:var(--red)">${twoU}</div><div class="sub">students</div></div>
+    <div class="kpi kpi-red"><div class="label">3+ Arrears</div><div class="value" style="color:var(--red)">${threePlusU}</div><div class="sub">students</div></div>
+    <div class="kpi kpi-purple"><div class="label">Withdrawal (WC)</div><div class="value" style="color:var(--purple)">${st.totalWC}</div><div class="sub">student(s)</div></div>
+  `;
+
+  // Java Theory (24ITT32) vs Lab (24ITL31) Matrix
+  const tGrades = ["S","A+","A","B+","B","C+","C","U"];
+  const lGrades = ["S","A+","A","B+","B","C+","C","U"];
+  let tSum = 0, tCnt = 0, lSum = 0, lCnt = 0;
+  const matrixRows = tGrades.map(tg => {
+    const grp = pub.filter(s => (s.grades || {})["24ITT32"] === tg);
+    if (!grp.length) return "";
+    grp.forEach(s => {
+      const lg = (s.grades || {})["24ITL31"];
+      if (tg in GP_MAP) { tSum += GP_MAP[tg]; tCnt++; }
+      if (lg in GP_MAP) { lSum += GP_MAP[lg]; lCnt++; }
+    });
+    const cells = lGrades.map(lg => {
+      const c = grp.filter(s => (s.grades || {})["24ITL31"] === lg).length;
+      return `<td>${c > 0 ? `<span class="badge ${badgeClass(lg)}">${c}</span>` : `<span style="color:#94a3b8;">-</span>`}</td>`;
+    }).join("");
+    return `<tr>
+      <td><span class="badge ${badgeClass(tg)}">Theory ${tg}</span></td>
+      <td><strong>${grp.length}</strong></td>
+      ${cells}
+    </tr>`;
+  }).join("");
+  document.querySelector("#javaMatrixTable tbody").innerHTML = matrixRows;
+  const tAvg = tCnt ? (tSum / tCnt).toFixed(2) : "—";
+  const lAvg = lCnt ? (lSum / lCnt).toFixed(2) : "—";
+  document.getElementById("javaSummaryNote").textContent = `Theory Avg GP: ${tAvg} | Lab Avg GP: ${lAvg}`;
+
+  // Pending pills
+  document.getElementById("pendingTitle").textContent = `Pending / Unpublished Roll Numbers (${pendArr.length} Students)`;
+  document.getElementById("pendingPills").innerHTML = pendArr.map(s =>
+    `<span class="roll-pill pill-amber">${s.roll}${sec === "ALL" ? " (" + s.section + ")" : ""}</span>`
+  ).join("");
+}
+
+render();
 </script>
 </body>
 </html>
