@@ -615,6 +615,38 @@
       <div class="class-cards" id="classCards"></div>
     </section>
 
+
+    <section class="card" id="subjectCompareSection">
+      <div class="card-head">
+        <h2>Subject-wise Analysis — All Sections (A vs B vs C)</h2>
+        <span>Avg GP &bull; Pass % &bull; Arrears (U)</span>
+      </div>
+      <div class="table-wrap">
+        <table id="subjectCompareTable">
+          <thead>
+            <tr>
+              <th rowspan="2" style="text-align:left;">Subject</th>
+              <th colspan="2" style="background:var(--green-800);">Overall (A+B+C)</th>
+              <th colspan="2" style="background:var(--green-700);">Section A</th>
+              <th colspan="2" style="background:var(--green-600);">Section B</th>
+              <th colspan="2" style="background:var(--green-500);color:#052e16;">Section C</th>
+            </tr>
+            <tr>
+              <th style="background:var(--green-800);">Avg GP</th>
+              <th style="background:var(--green-800);">Pass / U</th>
+              <th style="background:var(--green-700);">Avg GP</th>
+              <th style="background:var(--green-700);">Pass / U</th>
+              <th style="background:var(--green-600);">Avg GP</th>
+              <th style="background:var(--green-600);">Pass / U</th>
+              <th style="background:var(--green-500);color:#052e16;">Avg GP</th>
+              <th style="background:var(--green-500);color:#052e16;">Pass / U</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="grid-2">
       <div class="card">
         <div class="card-head">
@@ -934,6 +966,54 @@ function render() {
     </tr>`;
   }).join("");
   document.getElementById("javaSummaryNote").textContent = `Theory Avg: ${tCnt ? (tSum/tCnt).toFixed(2) : "—"} • Lab Avg: ${lCnt ? (lSum/lCnt).toFixed(2) : "—"}`;
+
+
+  // Subject-wise comparison across all sections (A vs B vs C vs Overall)
+  const allPub = ALL_DATA.filter(s => s.status === "Published");
+  const allSubCodes = Array.from(new Set(
+    allPub.flatMap(s => Object.entries(s.grades || {})
+      .filter(([code, g]) => g && g !== "SC" && (currentScope === "all" || CORE_CODES.has(code)))
+      .map(([code]) => code))
+  )).sort();
+
+  function subStats(arr, code) {
+    let total = 0, u = 0, gpSum = 0, gpCnt = 0;
+    arr.forEach(s => {
+      const g = (s.grades || {})[code];
+      if (!g || g === "SC") return;
+      total++;
+      if (g === "U") u++;
+      if (g in GP_MAP) { gpSum += GP_MAP[g]; gpCnt++; }
+    });
+    if (!total) return { total: 0, avgGP: "—", passPct: "—", u: 0 };
+    return {
+      total,
+      avgGP: gpCnt ? (gpSum / gpCnt).toFixed(2) : "—",
+      passPct: (((total - u) / total) * 100).toFixed(1) + "%",
+      u
+    };
+  }
+
+  const secAPub = allPub.filter(s => s.section === "A");
+  const secBPub = allPub.filter(s => s.section === "B");
+  const secCPub = allPub.filter(s => s.section === "C");
+
+  function fmtSubCell(st) {
+    if (!st.total) return `<td>—</td><td>—</td>`;
+    const uHtml = st.u > 0 ? `<span style="color:var(--red);font-weight:700">${st.u}U</span>` : `<span style="color:var(--green-700);font-weight:600">0U</span>`;
+    return `<td><strong>${st.avgGP}</strong></td><td>${st.passPct} / ${uHtml}</td>`;
+  }
+
+  document.querySelector("#subjectCompareTable tbody").innerHTML = allSubCodes.map(code => {
+    const o = subStats(allPub, code);
+    const a = subStats(secAPub, code);
+    const b = subStats(secBPub, code);
+    const c = subStats(secCPub, code);
+    return `<tr>
+      <td style="text-align:left;"><strong>${code}</strong><div style="font-size:0.72rem;color:var(--muted);">${SUB_NAMES[code] || code}</div></td>
+      ${fmtSubCell(o)}${fmtSubCell(a)}${fmtSubCell(b)}${fmtSubCell(c)}
+    </tr>`;
+  }).join("");
 
   // Pending Roll Numbers
   document.getElementById("pendingTitle").textContent = `Pending Roll Numbers (${pendArr.length})`;
