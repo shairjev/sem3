@@ -632,6 +632,91 @@
       .sub-drill-cards { grid-template-columns: 1fr; }
     }
 
+
+    /* Tabbed Grade Grid inside Particular Subject Deep-Dive */
+    .dd-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dd-tabs::-webkit-scrollbar { display: none; }
+    .dd-tab {
+      flex: 1;
+      min-width: 90px;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .dd-tab.active {
+      background: var(--green-700);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(4, 120, 87, 0.22);
+    }
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .gg-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+    .gg-cell:hover { transform: translateY(-1px); border-color: var(--green-500); }
+    .gg-cell.has-val { background: var(--surface); box-shadow: var(--shadow-sm); }
+    .gg-grade {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .gg-count {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green-950);
+      line-height: 1.1;
+    }
+    .gg-pct {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .gg-cell.gg-zero .gg-count { color: #cbd5e1; }
+    .dd-pane { display: none; }
+    .dd-pane.active { display: block; }
+    @media (max-width: 1024px) {
+      .grade-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grade-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .gg-count { font-size: 1.2rem; }
+      .dd-tab { font-size: 0.74rem; padding: 7px 6px; min-width: 72px; }
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
       .class-cards { grid-template-columns: repeat(2, 1fr); }
@@ -719,28 +804,46 @@
       <div class="picker-row">
         <select id="subjectPicker" aria-label="Select Subject"></select>
       </div>
-      <div class="sub-drill-cards" id="subjectDrillCards"></div>
-      <div class="table-wrap">
-        <table id="subjectGradeMatrix">
-          <thead>
-            <tr>
-              <th>Section</th>
-              <th>Appeared</th>
-              <th>Avg GP</th>
-              <th>Pass %</th>
-              <th>S</th>
-              <th>A+</th>
-              <th>A</th>
-              <th>B+</th>
-              <th>B</th>
-              <th>C+</th>
-              <th>C</th>
-              <th>U</th>
-              <th>WC</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+      <div class="dd-tabs" id="ddViewTabs">
+        <button type="button" class="dd-tab active" data-ddview="cards">Class Summary Cards</button>
+        <button type="button" class="dd-tab" data-ddview="grid">Grade-by-Grade Grid (S–WC)</button>
+        <button type="button" class="dd-tab" data-ddview="table">Side-by-Side Table</button>
+      </div>
+      <div class="dd-pane active" id="ddPaneCards">
+        <div class="sub-drill-cards" id="subjectDrillCards"></div>
+      </div>
+      <div class="dd-pane" id="ddPaneGrid">
+        <div class="dd-tabs" id="ddGridSecTabs" style="margin-bottom:12px;">
+          <button type="button" class="dd-tab active" data-gsec="ALL">Overall (A+B+C)</button>
+          <button type="button" class="dd-tab" data-gsec="A">Sec A</button>
+          <button type="button" class="dd-tab" data-gsec="B">Sec B</button>
+          <button type="button" class="dd-tab" data-gsec="C">Sec C</button>
+        </div>
+        <div class="grade-grid" id="subjectGradeGrid"></div>
+      </div>
+      <div class="dd-pane" id="ddPaneTable">
+        <div class="table-wrap">
+          <table id="subjectGradeMatrix">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Appeared</th>
+                <th>Avg GP</th>
+                <th>Pass %</th>
+                <th>S</th>
+                <th>A+</th>
+                <th>A</th>
+                <th>B+</th>
+                <th>B</th>
+                <th>C+</th>
+                <th>C</th>
+                <th>U</th>
+                <th>WC</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -882,6 +985,8 @@ const GP_MAP = {"S":10,"A+":9,"A":8,"B+":7,"B":6.5,"C+":6,"C":5,"U":0};
 let currentSec = "ALL";
 let currentScope = "core";
 let selectedSubject = "24ITT32";
+let ddView = "cards";
+let ddGridSec = "ALL";
 
 document.getElementById("legendBox").innerHTML = GRADE_ORDER.map(g =>
   `<span class="legend-item"><span class="legend-dot" style="background:${GRADE_COLORS[g]}"></span>${g}</span>`
@@ -920,6 +1025,25 @@ document.getElementById("stackedChart").addEventListener("click", (e) => {
   }
 });
 
+
+
+document.getElementById("ddViewTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".dd-tab");
+  if (!btn) return;
+  ddView = btn.dataset.ddview;
+  document.querySelectorAll("#ddViewTabs .dd-tab").forEach(b => b.classList.toggle("active", b.dataset.ddview === ddView));
+  document.getElementById("ddPaneCards").classList.toggle("active", ddView === "cards");
+  document.getElementById("ddPaneGrid").classList.toggle("active", ddView === "grid");
+  document.getElementById("ddPaneTable").classList.toggle("active", ddView === "table");
+});
+
+document.getElementById("ddGridSecTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".dd-tab");
+  if (!btn) return;
+  ddGridSec = btn.dataset.gsec;
+  document.querySelectorAll("#ddGridSecTabs .dd-tab").forEach(b => b.classList.toggle("active", b.dataset.gsec === ddGridSec));
+  render();
+});
 
 document.getElementById("subjectPicker").addEventListener("change", (e) => {
   selectedSubject = e.target.value;
@@ -1213,6 +1337,21 @@ function render() {
           <div class="sd-stat ${d.counts.U > 0 ? "bad" : ""}"><b>${d.counts.U}</b><small>Arrear</small></div>
         </div>
         <div class="sd-bar">${segs}</div>
+      </div>`;
+    }).join("");
+
+
+    // Render Grade-by-Grade Grid for the selected section tab
+    const gridTarget = groups.find(g => g.key === ddGridSec) || groups[0];
+    const gd = gradeBreakdown(gridTarget.arr, code);
+    document.getElementById("subjectGradeGrid").innerHTML = GRADE_ORDER.map(g => {
+      const c = gd.counts[g] || 0;
+      const pct = gd.total ? ((c / gd.total) * 100).toFixed(1) : "0.0";
+      const cls = c > 0 ? "gg-cell has-val" : "gg-cell gg-zero";
+      return `<div class="${cls}">
+        <span class="gg-grade ${badgeClass(g)}">${g}</span>
+        <b class="gg-count">${c}</b>
+        <small class="gg-pct">${pct}%</small>
       </div>`;
     }).join("");
 
